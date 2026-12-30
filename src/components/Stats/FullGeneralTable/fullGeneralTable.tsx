@@ -11,12 +11,12 @@ export default async function FullGeneralTable({
   return (
     <div className="flex w-full flex-col border border-marinho/15 bg-white">
 
-      <div className="flex w-full flex-col items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4 sm:flex-row">
-        <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">
+      <div className="flex w-full flex-col items-center justify-between bg-marinho px-6 py-4 sm:flex-row">
+        <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-creme">
           Tabela Geral Completa
         </h2>
 
-        <span className="font-source text-xs text-nevoa">
+        <span className="font-source text-xs text-lima">
           {players.length} jogadores
         </span>
       </div>

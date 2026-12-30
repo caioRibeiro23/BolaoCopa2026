@@ -30,11 +30,11 @@ function getStatusLabel(status: MatchCardProps["status"]) {
 function getStatusClass(status: MatchCardProps["status"]) {
     switch (status) {
         case "live":
-            return "border-[#D7263D] text-[#D7263D]";
+            return "border-[#D7263D] bg-[#D7263D] text-white";
         case "finished":
-            return "border-marinho/20 text-nevoa";
+            return "border-creme/25 text-creme/70";
         default:
-            return "border-marinho text-marinho";
+            return "border-lima text-lima";
     }
 }
 
@@ -62,11 +62,13 @@ export default function MatchCard({ matchId, championshipId, paisCasa, paisVisit
             aria-label={`Ver palpites dos participantes da partida entre ${paisCasa} e ${paisVisitante}`}
             className="group block focus:outline-none focus:ring-2 focus:ring-marinho/30"
         >
-            <article className="flex flex-col gap-5 border border-marinho/15 bg-white p-4 transition-colors hover:border-marinho">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-source text-xs uppercase tracking-[0.12em] text-nevoa">
+            <article className="flex flex-col overflow-hidden border border-marinho/15 bg-white transition-colors hover:border-marinho">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-marinho px-4 py-3 font-source text-xs uppercase tracking-[0.12em] text-creme">
                     <span>{grupo}</span>
-                    <span className={`border px-3 py-2 ${getStatusClass(status)}`}>{getStatusLabel(status)}</span>
+                    <span className={`border px-3 py-1.5 ${getStatusClass(status)}`}>{getStatusLabel(status)}</span>
                 </div>
+
+                <div className="flex flex-col gap-5 p-4">
 
                 <div className="flex items-center justify-between gap-4 text-sm font-bold text-marinho">
                     <div className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
@@ -93,10 +95,11 @@ export default function MatchCard({ matchId, championshipId, paisCasa, paisVisit
 
                 <div className="flex flex-col gap-3 pt-4 font-source text-xs text-nevoa">
                     <div className="h-px w-full bg-marinho/10" />
-                    <span className="inline-flex items-center gap-2 font-bold uppercase tracking-[0.12em] text-marinho">
+                    <span className="inline-flex items-center gap-2 font-bold uppercase tracking-[0.12em] text-marinho transition-colors group-hover:text-marinho">
                         Ver palpites dos participantes
                         <span aria-hidden="true">→</span>
                     </span>
+                </div>
                 </div>
             </article>
         </Link>

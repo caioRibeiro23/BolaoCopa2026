@@ -96,7 +96,7 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
 
     return (
         <div className="flex min-h-screen w-full flex-col gap-10 bg-creme px-6 py-12 text-tinta md:px-14 md:py-14">
-            <TitlePage title="Torneio" />
+            <TitlePage title="Torneio" featured />
 
             <HeaderTournamentSection leader={leader} tournamentName={tournamentName} />
 
@@ -116,10 +116,13 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
 )}
             
             {isGeneralChampionship ? (
-                <div className="border border-marinho/15 bg-white px-6 py-8 text-center">
-                    <h3 className="mb-3 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho">
-                        Palpites exclusivos da Liga Premiada
-                    </h3>
+                <div className="overflow-hidden border border-marinho/15 bg-white text-center">
+                    <div className="bg-marinho px-6 py-4">
+                        <h3 className="font-oswald text-2xl uppercase tracking-[0.04em] text-creme">
+                            Palpites exclusivos da Liga Premiada
+                        </h3>
+                    </div>
+                    <div className="px-6 py-8">
 
                     <p className="mb-4 font-source text-sm text-nevoa">
                         Os palpites dos participantes ficam disponíveis apenas na Liga
@@ -150,6 +153,7 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
                     >
                         Participar da Liga Premiada
                     </a>
+                    </div>
                 </div>
             ) : (
                 <MatchesSection

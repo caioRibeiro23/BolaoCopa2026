@@ -15,7 +15,7 @@ export default function PaginationCard({ number, isActive, disabled, isEllipsis,
         );
     }
 
-    const className = `inline-flex h-12 w-12 items-center justify-center border font-source text-sm transition-colors ${isActive ? "border-marinho bg-marinho text-lima" : "border-marinho/20 bg-white text-marinho hover:border-marinho"} ${disabled ? "pointer-events-none opacity-40" : ""}`;
+    const className = `inline-flex h-12 w-12 items-center justify-center border font-source text-sm transition-colors ${isActive ? "border-marinho bg-marinho text-lima" : "border-marinho/20 bg-white text-marinho hover:border-marinho hover:bg-marinho hover:text-lima"} ${disabled ? "pointer-events-none opacity-40" : ""}`;
 
     return (
         <button type="button" aria-current={isActive ? "page" : undefined} className={className} onClick={onClick} disabled={disabled}>

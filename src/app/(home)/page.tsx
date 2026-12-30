@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/src/lib/supabase/client";
 import HeroSection from "../../components/HeroSection/herosection";
+import SeletorDataCalendario from "../../components/Home/seletorDataCalendario";
 import CardAbertas from "../../components/cards/cardAbertas";
 import CardAoVivo from "../../components/cards/cardAoVivo";
 import CardEncerradas from "../../components/cards/cardEncerradas";
 import { formatarHoraBR } from "../../utils/formatar-hora";
 import { t } from "../../utils/traducaoPaises";
 import { formatarDataBR } from "../../utils/formatar-data";
-import { formatarExtensoBR } from "../../utils/formatar-data-extenso";
 import type { TournamentMatchPhase } from "@/src/lib/supabase/tournament";
 
 type MatchPhase = TournamentMatchPhase;
@@ -108,6 +108,37 @@ export default function Home() {
   // 🛡️ LÓGICA DE TRAVAS DIÁRIAS CRUCIAIS (Comparação de Timestamps limpos)
   const desabilitarAnterior = dataSelecionadaZerada.getTime() <= dataInicialCopa.getTime();
   const desabilitarProximo = dataSelecionadaZerada.getTime() >= ultimoDiaDaRodadaAtiva.getTime() && !permitirAvancarRodada;
+
+  const podeSelecionarData = (data: Date) => {
+    const dataZerada = new Date(data.getFullYear(), data.getMonth(), data.getDate(), 0, 0, 0, 0);
+    if (dataZerada.getTime() < dataInicialCopa.getTime()) {
+      return false;
+    }
+
+    const indexFaseData = CRONOGRAMA_COPA.findIndex((fase) => dataZerada <= fase.fim);
+    const idxData = indexFaseData !== -1 ? indexFaseData : CRONOGRAMA_COPA.length - 1;
+
+    if (idxData <= idxSistema) {
+      return true;
+    }
+
+    if (idxData === idxSistema + 1) {
+      return hojeSistema.getTime() >= penultimoDiaDoSistema.getTime();
+    }
+
+    return false;
+  };
+
+  const selecionarData = (data: Date) => {
+    if (!podeSelecionarData(data)) {
+      setAvisoCronograma(`Os palpites da próxima rodada abrem automaticamente 2 dias antes da atual terminar!`);
+      setTimeout(() => setAvisoCronograma(null), 5000);
+      return;
+    }
+
+    setDataSelecionada(new Date(data.getFullYear(), data.getMonth(), data.getDate(), 0, 0, 0, 0));
+    setAvisoCronograma(null);
+  };
   // 2️⃣ useEffect: Busca os jogos e palpites do dia selecionado
   useEffect(() => {
     async function getHomeData() {
@@ -214,9 +245,11 @@ export default function Home() {
             &lt;
           </button>
           
-          <h2 className="text-center font-oswald text-xl uppercase tracking-[0.06em] text-creme md:text-3xl">
-            {formatarExtensoBR(dataSelecionada)}
-          </h2>
+          <SeletorDataCalendario
+            dataSelecionada={dataSelecionada}
+            podeSelecionar={podeSelecionarData}
+            onSelecionar={selecionarData}
+          />
 
           <button 
             onClick={lidarCliqueProximo}

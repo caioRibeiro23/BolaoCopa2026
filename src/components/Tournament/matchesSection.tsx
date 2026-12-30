@@ -97,7 +97,7 @@ export default function MatchesSection({ matches, initialPage, currentPhase, cha
     return(
         <section className="flex flex-col w-full gap-6">
             <div className="flex w-full items-center justify-between">
-                <h2 className="border-l-4 border-marinho pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Partidas</h2>
+                <h2 className="border-l-4 border-lima pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Partidas</h2>
                 <p className="w-24 font-source text-xs font-bold uppercase tracking-[0.12em] text-nevoa md:w-fit">Clique numa partida para ver os palpites</p>
             </div>
             <div className="flex flex-col gap-6">
@@ -111,7 +111,7 @@ export default function MatchesSection({ matches, initialPage, currentPhase, cha
                         />
                     ))}
                 </div>
-                <div className="flex items-center justify-between gap-3 border border-marinho/15 bg-white px-5 py-4 font-source text-xs text-nevoa">
+                <div className="flex items-center justify-between gap-3 bg-marinho px-5 py-4 font-source text-xs text-creme">
                     <span>
                         Mostrando {visibleMatches.length} de {totalMatches} partidas
                     </span>

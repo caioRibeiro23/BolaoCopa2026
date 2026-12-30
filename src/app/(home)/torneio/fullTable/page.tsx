@@ -37,7 +37,7 @@ export default async function FullTablePage({ searchParams }: FullTablePageProps
         </Link>
       </div>
 
-      <TitlePage title="Classificação Completa" />
+      <TitlePage title="Classificação Completa" featured />
       
       {/* Lógica condicional para renderizar a tabela correta */}
       {isGeneralChampionship ? (

@@ -59,15 +59,16 @@ export default function ExtraPicksForm({ initialPrediction }: ExtraPicksFormProp
     }
 
     return (
-        <section className="border border-marinho/15 bg-white px-6 py-6">
-            <div className="flex items-center gap-2">
-                <Trophy size={16} className="text-marinho" />
-                <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-marinho">
+        <section className="overflow-hidden border border-marinho/15 bg-white">
+            <div className="flex items-center gap-2 bg-marinho px-6 py-4">
+                <Trophy size={16} className="text-lima" />
+                <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-creme">
                     Formulário de pontuação extra
                 </p>
             </div>
 
-            <p className="mt-4 max-w-2xl font-source text-sm leading-6 text-nevoa">
+            <div className="px-6 py-6">
+            <p className="max-w-2xl font-source text-sm leading-6 text-nevoa">
                 Escolha seus palpites e deixe o formulário pronto para o envio.
                 Cada campo representa uma previsão individual do bolão.
             </p>
@@ -159,6 +160,7 @@ export default function ExtraPicksForm({ initialPrediction }: ExtraPicksFormProp
                     }
                 </button>
             </form>
+            </div>
         </section>
     );
 }

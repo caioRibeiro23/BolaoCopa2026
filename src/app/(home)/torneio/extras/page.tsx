@@ -1,6 +1,7 @@
 import { Crown, Medal, Trophy } from "lucide-react";
 import TitlePage from "@/src/components/ui/titlepage";
 import BackButton from "@/src/components/ui/backButton";
+import PadraoLosangos from "@/src/components/brand/padraoLosangos";
 import { createClient } from "@/src/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { getExtraPredictionsWithUsers } from "@/src/lib/supabase/extra-predictions";
@@ -54,19 +55,20 @@ export default async function ExtrasPage({ searchParams }: ExtrasPageProps) {
           <BackButton />
         </div>
 
-        <TitlePage title="Extras da Galera" />
+        <TitlePage title="Extras da Galera" featured />
 
-        <section className="border border-marinho/15 bg-white px-5 py-6 md:px-8 md:py-8">
-          <div className="flex flex-col gap-4">
-            <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.22em] text-marinho">
+        <section className="relative overflow-hidden bg-marinho px-5 py-7 text-creme md:px-8 md:py-8">
+          <PadraoLosangos patternId="losangos-extras-galera" />
+          <div className="relative flex flex-col gap-4">
+            <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.22em] text-lima">
               De olho no adversário
             </p>
 
             <div className="space-y-3">
-              <h2 className="font-oswald text-3xl uppercase tracking-[0.04em] text-marinho sm:text-4xl md:text-5xl">
+              <h2 className="font-oswald text-3xl uppercase tracking-[0.04em] text-creme sm:text-4xl md:text-5xl">
                 Palpites extras {selectedPrediction ? `de ${selectedPrediction.full_name}` : ""}
               </h2>
-              <p className="max-w-3xl font-source text-sm leading-6 text-nevoa md:max-w-full md:text-base">
+              <p className="max-w-3xl font-source text-sm leading-6 text-creme/75 md:max-w-full md:text-base">
                 Hora de analisar a estratégia dos seus concorrentes. Descubra quem eles acham que vai levar a taça e prepare a sua secada!
               </p>
             </div>
@@ -77,21 +79,21 @@ export default async function ExtrasPage({ searchParams }: ExtrasPageProps) {
           {selectedPrediction ? (
             <article
               key={selectedPrediction.user_id}
-              className="border border-marinho/15 bg-white px-4 py-4 sm:px-5 sm:py-5"
+              className="overflow-hidden border border-marinho/15 bg-white"
             >
-              <div className="flex items-start justify-between gap-4 sm:items-center">
+              <div className="flex items-start justify-between gap-4 bg-marinho px-4 py-4 sm:items-center sm:px-5">
                 <div className="min-w-0">
-                  <p className="truncate font-source text-base font-semibold text-marinho">
+                  <p className="truncate font-source text-base font-semibold text-creme">
                     {selectedPrediction.full_name}
                   </p>
                 </div>
 
-                <span className="inline-flex h-10 w-10 items-center justify-center bg-marinho font-source text-sm font-bold text-lima">
+                <span className="inline-flex h-10 w-10 items-center justify-center bg-lima font-source text-sm font-bold text-marinho">
                   {selectedPrediction.username.slice(0, 2).toUpperCase()}
                 </span>
               </div>
 
-              <div className="mt-4 grid gap-2 sm:mt-5">
+              <div className="grid gap-2 px-4 py-4 sm:px-5 sm:py-5">
                 {extraCards.map(({ key, label, icon: Icon }) => {
                   const value = selectedPrediction[key];
 

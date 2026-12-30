@@ -123,7 +123,7 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
             <div className="flex items-start justify-start">
                 <BackButton />
             </div>
-            <TitlePage title="Detalhes do Jogo" />
+            <TitlePage title="Detalhes do Jogo" featured />
             {match.status === "finished" ? (
                 <CardEncerradas
                     paisCasa={t(match.team_home)}
@@ -161,7 +161,7 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
             {canSeePredictions ? (
                 <>
                     <div className="flex w-full items-center justify-between">
-                        <h2 className="border-l-4 border-marinho pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Palpites dos Participantes</h2>
+                        <h2 className="border-l-4 border-lima pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Palpites dos Participantes</h2>
                         <p className="font-source text-xs font-bold uppercase tracking-[0.12em] text-nevoa">{resultText}</p>
                     </div>
                     <PredictionsTable predictions={participantPredictions} />

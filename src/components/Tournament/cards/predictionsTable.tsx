@@ -60,7 +60,7 @@ function PredictionStatusBadge({ status }: { status: PredictionStatus }) {
 export default function PredictionsTable({ predictions }: PredictionsTableProps) {
     return (
         <div className="flex flex-col overflow-hidden border border-marinho/15 bg-white">
-            <div className="hidden min-[541px]:grid min-[541px]:grid-cols-[minmax(0,1fr)_4.5rem_5.5rem_4rem] md:grid-cols-[minmax(0,2fr)_6.5rem_7rem_5rem] gap-3 border-b border-marinho/10 bg-creme px-5 py-4 font-source text-[11px] uppercase tracking-[0.16em] text-nevoa">
+            <div className="hidden min-[541px]:grid min-[541px]:grid-cols-[minmax(0,1fr)_4.5rem_5.5rem_4rem] md:grid-cols-[minmax(0,2fr)_6.5rem_7rem_5rem] gap-3 bg-marinho px-5 py-4 font-source text-[11px] uppercase tracking-[0.16em] text-creme">
                 <span>Participante</span>
                 <span className="text-center">Palpite</span>
                 <span className="text-center">Status</span>
