@@ -43,51 +43,51 @@ export default function CardEncerradas({ paisCasa, paisVisitante, grupo, placarC
         }
     }
     return (
-        <div className={`w-full flex flex-col bg-azulMedio rounded-2xl border shadow-2xl ${isFinal ? "border-[#d4af37]/80 shadow-[0_0_30px_rgba(212,175,55,0.18)]" : "border-gray-800"}`}>
+        <div className={`flex w-full flex-col border bg-white ${isFinal ? "border-marinho" : "border-marinho/15"}`}>
 
             {/* Cabeçalho do Card */}
-            <div className={`w-full flex justify-between px-5 py-3 shadow-inner rounded-t-2xl text-xs font-inter border-b ${isFinal ? "bg-linear-to-r from-[#3f2e09] via-[#8b6a1d] to-[#251902] border-[#d4af37]/70" : "bg-[#111a2e] border-gray-800"}`}>
-                <div className="text-white w-full flex justify-start items-center gap-2">
-                    <div className={`w-2 h-2 aspect-square rounded-4xl ${isFinal ? "bg-[#ffd86b] shadow-[0_0_10px_rgba(212,175,55,0.9)]" : "bg-cinzaSuave"}`}></div>
-                    <span className={`tracking-[1px] font-bold font-inter ${isFinal ? "text-[#ffd86b]" : "text-cinzaSuave"}`}>ENCERRADA</span> 
-                    <span className={isFinal ? "text-amber-100" : "text-cinzaSuave"}>FT</span>
+            <div className={`flex w-full justify-between border-b px-5 py-3 font-source text-xs ${isFinal ? "border-marinho bg-marinho text-lima" : "border-marinho/10 bg-creme text-nevoa"}`}>
+                <div className="flex w-full items-center justify-start gap-2">
+                    <div className={`h-2.5 w-2.5 ${isFinal ? "bg-lima" : "bg-marinho/35"}`}></div>
+                    <span className={`font-bold uppercase tracking-[0.14em] ${isFinal ? "text-lima" : "text-nevoa"}`}>Encerrada</span> 
+                    <span className={isFinal ? "text-creme/70" : "text-nevoa"}>FT</span>
                 </div>
                 {phase !== "group_stage" ? (
-                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "text-[#ffd86b] font-semibold" : "text-cinzaSuave"}`}>{getPhaseLabel(phase)}</div>
+                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "font-semibold text-lima" : "text-nevoa"}`}>{getPhaseLabel(phase)}</div>
                 ) : (
-                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "text-[#ffd86b] font-semibold" : "text-cinzaSuave"}`}>Grupo {grupo}</div>
+                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "font-semibold text-lima" : "text-nevoa"}`}>Grupo {grupo}</div>
                 )}
-                <div className={`w-full text-end font-roboto hidden bp-540:block ${isFinal ? "text-[#ffd86b]" : "text-verdeNeon"}`}>{isFinal ? " +18 pts cravada / +3 pt resultado" : " +9 pts placar exato / +3 pt resultado"}</div>
+                <div className={`hidden w-full text-end font-source bp-540:block ${isFinal ? "text-lima" : "text-marinho"}`}>{isFinal ? " +18 pts cravada / +3 pt resultado" : " +9 pts placar exato / +3 pt resultado"}</div>
             </div>
 
             {/* Corpo do Card */}
-            <div className="w-full px-6 py-5 flex flex-row items-center">
-                <div className="w-full py-2 text-start text-cinzaSuave font-bold font-inter text-base flex flex-col bp-540:flex-row items-center bp-540:items-center gap-1 bp-540:gap-3">
+            <div className="flex w-full flex-row items-center px-6 py-5">
+                <div className="flex w-full flex-col items-center gap-1 py-2 text-start font-source text-base font-bold text-tinta bp-540:flex-row bp-540:items-center bp-540:gap-3">
                     <Flag country={paisCasa} />
-                    <span className="md:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisCasa)}</span>
+                    <span className="text-base tracking-[1px] text-marinho md:hidden">{getCountryAbbr(paisCasa)}</span>
                     <span className="hidden md:block">{paisCasa}</span>
                 </div>
                 <div className="flex flex-col gap-3">
-                    <div className="flex gap-2 justify-center items-center">
+                    <div className="flex items-center justify-center gap-2">
                         <CaixaPlacarEncerrado placar={palpiteCasa} />
                         <div className="py-2">
                             <div className="px-1 pt-7 pb-3">
-                                <span className="text-lg text-cinzaSuave">:</span>
+                                <span className="font-oswald text-2xl text-marinho">:</span>
                             </div>
 
                         </div>
                         <CaixaPlacarEncerrado placar={palpiteVisitante} />
                     </div>
-                    <div className="px-10 flex flex-col justify-center items-center gap-1 ml-2">
-                        <h2 className="font-inter text-xs text-cinzaSuave whitespace-nowrap">Placar Final</h2>
-                        <p className="font-bebas-neue text-3xl tracking-[3px] text-cinzaSuave "> {placarCasa} : {placarVisitante}</p>
+                    <div className="ml-2 flex flex-col items-center justify-center gap-1 px-10">
+                        <h2 className="whitespace-nowrap font-source text-xs uppercase tracking-[0.16em] text-nevoa">Placar final</h2>
+                        <p className="font-oswald text-4xl tracking-[0.08em] text-marinho"> {placarCasa} : {placarVisitante}</p>
                     </div>
                 </div>
-                <div className="w-full py-2 text-end text-cinzaSuave font-bold font-inter text-base flex flex-col bp-540:flex-row items-center bp-540:items-center gap-1 bp-540:gap-3 justify-end">
+                <div className="flex w-full flex-col items-center justify-end gap-1 py-2 text-end font-source text-base font-bold text-tinta bp-540:flex-row bp-540:items-center bp-540:gap-3">
                     <span className="hidden md:block">{paisVisitante}</span>
-                    <span className="hidden bp-540:block md:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisVisitante)}</span>
+                    <span className="hidden text-base tracking-[1px] text-marinho bp-540:block md:hidden">{getCountryAbbr(paisVisitante)}</span>
                     <Flag country={paisVisitante} />
-                    <span className="bp-540:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisVisitante)}</span>
+                    <span className="text-base tracking-[1px] text-marinho bp-540:hidden">{getCountryAbbr(paisVisitante)}</span>
                 </div>
 
             </div>

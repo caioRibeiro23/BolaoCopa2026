@@ -1,37 +1,70 @@
 import Link from "next/link";
+import FaixaLosangos from "../brand/faixaLosangos";
+import MarcaBolazzo from "../brand/marcaBolazzo";
+
 export default function HeroSection() {
     return (
         <>
-        <section className="relative w-full bg-[url('/background/fundoHeroSection.png')] bg-cover bg-center text-center md:text-start p-12">
-            <div className="absolute inset-0 bg-black/35 md:hidden" />
-            <div className="relative z-10 flex flex-row justify-between items-center">
-                <div className="w-full flex flex-col justify-center items-start gap-4 md:gap-2">
-                    <span className="font-roboto text-xs text-verdeNeon leading-4 tracking-[3px]" >COPA DO MUNDO 2026 • FASE DE GRUPOS</span>
-                    <h1 className="font-bebas-neue text-5xl text-white tracking-[2px]">FAÇA SEUS <span className="text-verdeNeon">PALPITES</span></h1>
-                    <p className="font-inter text-sm text-cinzaSuave">Acompanhe todos os jogos, registre suas previsões e dispute com seus amigos no ranking em tempo real.</p>
-                    <div className="w-full mt-4 md:mt-6">
-                        <div className="flex flex-col md:flex-row md:items-center md:gap-3 w-full">
-                            <Link href="/regras" aria-label="Ver Regras" className="inline-block w-full md:w-auto text-center px-5 py-2 rounded-lg bg-verdeNeon text-[#061014] font-semibold shadow-[0_0_12px_rgba(57,255,20,0.18)] hover:brightness-105 transition-all duration-200 text-sm md:text-base hover:scale-105 border border-verdeNeon">Ver Regras</Link>
-                            <Link href="/meusTorneios" aria-label="Ver Torneios" className="inline-block w-full md:w-auto text-center px-5 py-2 rounded-lg mt-3 md:mt-0 bg-azulEscuro/20 border border-verdeNeon text-verdeNeon font-semibold hover:bg-azulEscuro/60 transition duration-200 text-sm md:text-base">Ver Torneios</Link>
-                        </div>
-                    </div>
+            <section className="relative overflow-hidden bg-lima text-marinho">
+                <div className="pointer-events-none absolute inset-0 opacity-[0.12]">
+                    <svg className="h-full w-full" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <pattern id="hero-losangos" width="72" height="72" patternUnits="userSpaceOnUse">
+                                <path d="M36 4 68 36 36 68 4 36Z" fill="none" stroke="#071833" strokeWidth="2" />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#hero-losangos)" />
+                    </svg>
                 </div>
-                <div className="hidden gap-2 md:flex flex-col w-fit items-end justify-center ml-15">
-                    <div className="flex flex-row items-center gap-3 w-full">
-                        <div className="w-12 h-12 px-3 bg-[url('/bolazzo.jpg')] bg-contain bg-center rounded-xl">
 
-                        </div>
-                        <div className="flex flex-col py-1 tracking-[2px]">
-                            <span className="font-bebas-neue text-xl text-white">Copa do Mundo</span>
-                            <span className="font-inter text-xs font-medium text-cinzaSuave">BOLÃO 2026</span>
+                <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:px-14 md:py-16">
+                    <div className="flex flex-col items-start gap-5">
+                        <p className="font-source text-[0.72rem] font-bold uppercase tracking-[0.28em] text-marinho/70">
+                            Brasileirão Série A · Bolão entre amigos
+                        </p>
+                        <h1 className="font-oswald text-5xl uppercase leading-[0.9] tracking-[0.02em] text-marinho md:text-7xl">
+                            Palpite
+                            <span className="block">a rodada</span>
+                        </h1>
+                        <p className="max-w-xl font-source text-base leading-7 text-marinho/80 md:text-lg">
+                            Acompanhe os jogos, registre o placar antes do apito inicial e dispute o ranking com a sua turma.
+                        </p>
+                        <div className="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
+                            <Link
+                                href="/regras"
+                                aria-label="Ver Regras"
+                                className="inline-flex items-center justify-center bg-marinho px-6 py-3 font-source text-sm font-bold uppercase tracking-[0.14em] text-lima transition-colors hover:bg-marinhoMedio"
+                            >
+                                Ver regras
+                            </Link>
+                            <Link
+                                href="/meusTorneios"
+                                aria-label="Ver Torneios"
+                                className="inline-flex items-center justify-center border-2 border-marinho px-6 py-3 font-source text-sm font-bold uppercase tracking-[0.14em] text-marinho transition-colors hover:bg-marinho hover:text-lima"
+                            >
+                                Ver torneios
+                            </Link>
                         </div>
                     </div>
-                    <div className="whitespace-nowrap text-xs text-verdeNeon font-roboto tracking-[1.5px] bg-verdeNeon/12 px-3 py-1 rounded-2xl border-verdeNeon/25 border leading-4">
-                        TEMPORADA 2026 ABERTA
+
+                    <div className="relative hidden md:block">
+                        <div className="ml-auto flex w-full max-w-sm flex-col bg-marinho px-8 py-9 text-creme">
+                            <MarcaBolazzo tone="lime" className="h-28 w-28" />
+                            <p className="mt-6 font-oswald text-4xl uppercase tracking-[0.08em] text-lima">
+                                Série A
+                            </p>
+                            <p className="mt-2 font-source text-sm leading-6 text-creme/75">
+                                Um campeonato de pontos corridos, um bolão de placar e um ranking para fechar a temporada.
+                            </p>
+                            <div className="mt-6 h-px w-16 bg-lima" />
+                            <p className="mt-4 font-source text-[0.7rem] font-bold uppercase tracking-[0.24em] text-lima">
+                                Palpites da rodada abertos
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>      
+            </section>
+            <FaixaLosangos patternId="losangos-hero" />
         </>
     );
 }

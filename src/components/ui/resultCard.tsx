@@ -5,52 +5,49 @@ interface ResultCardProps {
 }
 
 export default function ResultCard({ status }: ResultCardProps) {
-    // 🧠 Mapeamento de estilos, textos e pontos por status
     const cardConfig = {
         exato: {
-            texto: "✓ Placar Exato",
+            texto: "Placar exato",
             pontos: "+9 pts",
-            estilo: "bg-verdeNeon/8 text-verdeNeon border-verdeNeon/20"
+            estilo: "bg-lima text-marinho"
         },
         combo: {
-            texto: "✓ Combo",
+            texto: "Combo",
             pontos: "+5 pts",
-            estilo: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20"
+            estilo: "bg-marinho text-lima"
         },
         resultado: {
-            texto: "✓ Resultado Correto",
+            texto: "Resultado correto",
             pontos: "+3 pts",
-            estilo: "bg-[#FFD700]/10 text-[#FFD700] border-[#FFD700]/25"
+            estilo: "border border-marinho text-marinho"
         },
         um_gol: {
-            texto: "✓ Acertou um dos Gols",
+            texto: "Acertou um dos gols",
             pontos: "+1 pt",
-            estilo: "bg-orange-500/10 text-orange-400 border-orange-500/20"
+            estilo: "border border-marinho/30 text-marinho"
         },
         incorreto: {
-            texto: "✗ Errou o Palpite",
+            texto: "Errou o palpite",
             pontos: "+0 pts",
-            estilo: "bg-vermelhoVibrante/8 text-vermelhoVibrante border-vermelhoVibrante/20"
+            estilo: "border border-[#D7263D]/40 text-[#D7263D]"
         }
     };
 
-    // Caso o usuário não tenha feito palpite (status === undefined)
     if (status === undefined) {
         return (
-            <div className="w-full flex justify-center items-center pb-5">
-                <button className="px-4 py-2 bg-cinzaSuave/5 text-cinzaSuave rounded-lg font-normal font-inter text-xs bp-540:text-sm tracking-[1px] shadow-md border border-cinzaSuave/20" type="submit" disabled>
-                    Sem Palpite <span className="font-bold">+0 pts</span>
+            <div className="flex w-full items-center justify-center pb-5">
+                <button className="border border-marinho/15 px-4 py-2 font-source text-xs uppercase tracking-[0.12em] text-nevoa bp-540:text-sm" type="submit" disabled>
+                    Sem palpite <span className="font-bold">+0 pts</span>
                 </button>
             </div>
         );
     }
 
-    // Puxa a configuração baseada no status recebido
     const atual = cardConfig[status];
 
     return (
-        <div className="w-full flex justify-center items-center pb-5">
-            <button className={`px-4 py-2 rounded-lg font-normal font-inter text-xs bp-540:text-sm tracking-[1px] shadow-md border ${atual.estilo}`} type="submit" disabled>
+        <div className="flex w-full items-center justify-center pb-5">
+            <button className={`px-4 py-2 font-source text-xs uppercase tracking-[0.12em] bp-540:text-sm ${atual.estilo}`} type="submit" disabled>
                 {atual.texto} <span className="font-bold">{atual.pontos}</span>
             </button>
         </div>

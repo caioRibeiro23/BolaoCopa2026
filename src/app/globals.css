@@ -1,15 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #071833;
+  --foreground: #f3f5ea;
 }
 
 /* No Tailwind v4, colocar variáveis dentro de @theme estende o tema por padrão, 
@@ -25,7 +18,7 @@
   --breakpoint-2xl: 2560px;
   --breakpoint-3xl: 3440px;
 
-  /* Suas cores customizadas */
+  /* Paleta original da Copa, mantida nas páginas internas */
   --color-verdeNeon: #39FF14;
   --color-azulEscuro: #0A0E1A;
   --color-azulCinzado: #151C2C;
@@ -35,16 +28,26 @@
   --color-azulClaro: #1E3A8A;
   --color-azulClaroSuave: #3B82F6;
 
+  /* Identidade da home: lima, marinho e creme */
+  --color-lima: #C8FF00;
+  --color-marinho: #071833;
+  --color-marinhoMedio: #0D2448;
+  --color-creme: #F3F5EA;
+  --color-tinta: #0A1628;
+  --color-nevoa: #5A6A80;
+
   /* Fontes atreladas às variáveis do Next.js */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-roboto: var(--font-roboto), system-ui, sans-serif;
   --font-inter: var(--font-inter), system-ui, sans-serif;
   --font-bebas-neue: var(--font-bebas-neue), system-ui, sans-serif;
+  --font-oswald: var(--font-oswald), system-ui, sans-serif;
+  --font-source: var(--font-source), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter);
+  font-family: var(--font-source), var(--font-inter), system-ui, sans-serif;
 }

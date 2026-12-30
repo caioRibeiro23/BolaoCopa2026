@@ -136,32 +136,32 @@ export default function CardAbertas({ matchId, paisCasa, paisVisitante, hora, gr
     return (
         <form
             onSubmit={handleSendPrediction}
-            className={`w-full flex flex-col bg-azulMedio rounded-2xl border shadow-2xl ${isFinal ? "border-[#d4af37]/80 shadow-[0_0_30px_rgba(212,175,55,0.18)]" : "border-gray-800"}`}
+            className={`flex w-full flex-col border bg-white ${isFinal ? "border-marinho" : "border-marinho/15"}`}
         >
 
             {/* Cabeçalho do Card */}
-            <div className={`w-full flex justify-between px-5 py-3 shadow-inner rounded-t-2xl text-xs font-inter border-b ${isFinal ? "bg-linear-to-r from-[#3f2e09] via-[#8b6a1d] to-[#251902] border-[#d4af37]/70" : "bg-azulCinzado border-gray-800"}`}>
-                <div className="text-white w-full flex justify-start items-center gap-2">
-                    <div className={`w-2 h-2 aspect-square rounded-4xl shadow-[0_0_8px_rgba(255,255,255,0.3)] ${isFinal ? "bg-[#ffd86b] shadow-[0_0_10px_rgba(212,175,55,0.9)]" : "bg-verdeNeon shadow-[0_0_8px_#39FF14]"}`}></div>
-                    <span className={`tracking-[1px] ${isFinal ? "text-[#ffd86b]" : "text-verdeNeon"}`}>{isFinal ? "FINAL" : "OPEN"}</span> 
-                    <span className={`whitespace-nowrap ${isFinal ? "text-amber-100" : "text-cinzaSuave"}`}>{hora}</span>
+            <div className={`flex w-full justify-between border-b px-5 py-3 font-source text-xs ${isFinal ? "border-marinho bg-marinho text-lima" : "border-marinho/10 bg-creme text-marinho"}`}>
+                <div className="flex w-full items-center justify-start gap-2">
+                    <div className={`h-2.5 w-2.5 ${isFinal ? "bg-lima" : "bg-marinho"}`}></div>
+                    <span className="font-bold uppercase tracking-[0.14em]">{isFinal ? "Final" : "Aberto"}</span> 
+                    <span className={`whitespace-nowrap ${isFinal ? "text-creme/70" : "text-nevoa"}`}>{hora}</span>
                 </div>
                 {phase !== "group_stage" ? (
-                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "text-[#ffd86b] font-semibold" : "text-cinzaSuave"}`}>{getPhaseLabel(phase)}</div>
+                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "font-semibold text-lima" : "text-nevoa"}`}>{getPhaseLabel(phase)}</div>
                 ) : 
-                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "text-[#ffd86b] font-semibold" : "text-cinzaSuave"}`}>Grupo {grupo}</div>}
-                <div className={`w-full text-end font-roboto hidden bp-540:block ${isFinal ? "text-[#ffd86b]" : "text-verdeNeon"}`}>{isFinal ? " +18 pts cravada / +3 pt resultado" : " +9 pts placar exato / +3 pt resultado"}</div>
+                    <div className={`w-full text-end bp-540:text-center ${isFinal ? "font-semibold text-lima" : "text-nevoa"}`}>Grupo {grupo}</div>}
+                <div className={`hidden w-full text-end font-source bp-540:block ${isFinal ? "text-lima" : "text-marinho"}`}>{isFinal ? " +18 pts cravada / +3 pt resultado" : " +9 pts placar exato / +3 pt resultado"}</div>
             </div>
     
 
             {/* Corpo do Card */}
-            <div className="w-full px-2 bp-540:px-6 py-8 flex flex-row items-center">
-                <div className="w-full py-2 text-start text-cinzaSuave font-bold font-inter text-base flex flex-col bp-540:flex-row items-center bp-540:items-center gap-1 bp-540:gap-3">
+            <div className="flex w-full flex-row items-center px-2 py-8 bp-540:px-6">
+                <div className="flex w-full flex-col items-center gap-1 py-2 text-start font-source text-base font-bold text-tinta bp-540:flex-row bp-540:items-center bp-540:gap-3">
                     <Flag country={paisCasa} />
-                    <span className="md:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisCasa)}</span>
+                    <span className="text-base tracking-[1px] text-marinho md:hidden">{getCountryAbbr(paisCasa)}</span>
                     <span className="hidden md:block">{paisCasa}</span>
                 </div>
-                <div className="flex gap-2 justify-center items-center">
+                <div className="flex items-center justify-center gap-2">
                     <CaixaPlacar 
                         casaOuVisitante="casa" 
                         value={predictionHome} 
@@ -171,7 +171,7 @@ export default function CardAbertas({ matchId, paisCasa, paisVisitante, hora, gr
                     />
                     <div className="py-2">
                         <div className="px-1 pt-7 pb-3">
-                            <span className="text-lg text-cinzaSuave">:</span>
+                            <span className="font-oswald text-2xl text-marinho">:</span>
                         </div>
 
                     </div>
@@ -183,24 +183,24 @@ export default function CardAbertas({ matchId, paisCasa, paisVisitante, hora, gr
                         isFinal={isFinal}
                     />
                 </div>
-                <div className="w-full py-2 text-end text-cinzaSuave font-bold font-inter text-base flex flex-col bp-540:flex-row items-center bp-540:items-center gap-1 bp-540:gap-3 justify-end">
+                <div className="flex w-full flex-col items-center justify-end gap-1 py-2 text-end font-source text-base font-bold text-tinta bp-540:flex-row bp-540:items-center bp-540:gap-3">
                     <span className="hidden md:block">{paisVisitante}</span>
-                    <span className="hidden bp-540:block md:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisVisitante)}</span>
+                    <span className="hidden text-base tracking-[1px] text-marinho bp-540:block md:hidden">{getCountryAbbr(paisVisitante)}</span>
                     <Flag country={paisVisitante} />
-                    <span className="bp-540:hidden text-base tracking-[1px] text-cinzaSuave">{getCountryAbbr(paisVisitante)}</span>
+                    <span className="text-base tracking-[1px] text-marinho bp-540:hidden">{getCountryAbbr(paisVisitante)}</span>
                 </div>
 
             </div>
 
             {/* Rodapé do Card */}
-            <div className="w-full flex justify-center items-center pb-5">
+            <div className="flex w-full items-center justify-center pb-5">
                 <div className="flex flex-col items-center gap-3">
                     <button 
                         disabled={isSubmitting || isSaved}
-                        className={`px-4 py-2 rounded-lg font-bold font-inter text-sm tracking-[1px] duration-200 hover:scale-105 transition-all disabled:scale-100 ${isSaved ? `bg-transparent ${isFinal ? "text-[#ffd86b]" : "text-verdeNeon"} font-normal cursor-default` : `${isFinal ? "bg-linear-to-r from-[#3f2e09] via-[#8b6a1d] to-[#251902] text-[#ffd86b] hover:opacity-80" : "bg-verdeNeon text-black hover:bg-verdeNeon/70"} shadow-md cursor-pointer` }`}
+                        className={`px-5 py-2.5 font-source text-sm font-bold uppercase tracking-[0.12em] transition-colors disabled:cursor-default ${isSaved ? "cursor-default bg-transparent font-normal text-marinho" : "cursor-pointer bg-marinho text-lima hover:bg-marinhoMedio"}`}
                         type="submit"
                     >
-                        {isSubmitting ? "Enviando..." : isSaved ? <span className={`${isFinal ? "text-[#ad872f]" : "text-verdeNeon"}`}>Palpite Registrado ✓</span> : "Enviar Palpite →"}
+                        {isSubmitting ? "Enviando..." : isSaved ? <span>Palpite registrado</span> : "Enviar palpite"}
                     </button>
 
                     {isSaved && (
@@ -208,9 +208,9 @@ export default function CardAbertas({ matchId, paisCasa, paisVisitante, hora, gr
                             type="button"
                             onClick={handleEditPrediction}
                             disabled={isSubmitting}
-                            className={`px-4 py-2 rounded-lg font-bold font-inter text-sm tracking-[1px] bg-transparent ${isFinal ? "text-[#ad872f] border border-[#8b6a1d]/35 hover:bg-[#8b6a1d]/10" : "text-verdeNeon border border-verdeNeon/35 hover:bg-verdeNeon/10"} shadow-md hover:scale-105 transition-all cursor-pointer disabled:opacity-70 disabled:scale-100 disabled:cursor-not-allowed`}
+                            className="cursor-pointer border border-marinho px-5 py-2.5 font-source text-sm font-bold uppercase tracking-[0.12em] text-marinho transition-colors hover:bg-marinho hover:text-lima disabled:cursor-not-allowed disabled:opacity-70"
                         >
-                            Editar Palpite
+                            Editar palpite
                         </button>
                     )}
                 </div>

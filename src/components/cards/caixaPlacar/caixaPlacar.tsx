@@ -10,8 +10,8 @@ interface CaixaPlacarProps {
 
 export default function caixaPlacar({casaOuVisitante, value, onChange, disabled = false, isFinal = false}: CaixaPlacarProps) {
     return (
-        <div className="flex flex-col gap-1 justify-center items-center">
-            <span className="text-xs text-cinzaSuave">Predict</span>
+        <div className="flex flex-col items-center justify-center gap-1">
+            <span className="font-source text-[0.65rem] font-bold uppercase tracking-[0.16em] text-nevoa">Palpite</span>
             <input
                 type="text"
                 inputMode="numeric"
@@ -19,7 +19,7 @@ export default function caixaPlacar({casaOuVisitante, value, onChange, disabled 
                 name={`placar-${casaOuVisitante}`}
                 value={value === null ? "" : String(value)}
                 disabled={disabled}
-                className={`w-11 bp-540:w-13 aspect-square bg-azulEscuro rounded-lg text-center text-xl bp-540:text-2xl border focus:outline-none focus:ring-1 placeholder:text-cinzaSuave focus:placeholder-transparent disabled:opacity-70 ${isFinal ? "text-[#ffd86b] border-[#8b6a1d]/35 focus:ring-1 focus:ring-[#8b6a1d]/50 focus:border-[#8b6a1d]/50" : "text-verdeNeon border-verdeNeon/35 focus:ring-1 focus:ring-verdeNeon/50 focus:border-verdeNeon/50"}`}
+                className={`aspect-square w-11 bg-creme text-center font-oswald text-2xl text-marinho placeholder:text-nevoa/70 focus:outline-none disabled:opacity-70 bp-540:w-13 ${isFinal ? "border-2 border-marinho" : "border border-marinho/25 focus:border-marinho"}`}
                 placeholder="?"
                 autoComplete="off"
                 onInput={(event) => {

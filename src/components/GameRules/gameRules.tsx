@@ -1,69 +1,71 @@
-import { Target, Star, Rocket, Trophy } from "lucide-react";
+import { Target, Star, Flag, Trophy } from "lucide-react";
+import FaixaLosangos from "../brand/faixaLosangos";
 
 export default function GameRules() {
   const rules = [
     {
-      icon: <Target className="text-green-400" size={28} />,
+      icon: <Target className="text-marinho" size={26} />,
       title: "Palpite o placar",
       description:
-        "Insira o placar exato final de cada partida antes do pontapé inicial. Todos os palpites serão finalizados quando a partida começar.",
+        "Insira o placar exato final de cada partida antes do pontapé inicial. Todos os palpites fecham quando a bola rolar.",
     },
     {
-      icon: <Star className="text-yellow-400" size={28} />,
+      icon: <Star className="text-marinho" size={26} />,
       title: "Some pontos",
       description:
         "+9 pts para placar exato • +3 pts para resultado correto • +1 pt para acertar os gols de um time • +5 pts o combo das duas anteriores • 0 pts para palpite incorreto",
     },
     {
-      icon: <Rocket className="text-purple-400" size={28} />,
+      icon: <Flag className="text-marinho" size={26} />,
       title: "Até o último minuto",
       description:
-        "A esperança é a última que morre. Acertar o placar exato na final vale o dobro de pontos. Aqui você tem chance até o último minuto",
+        "A esperança é a última que morre. Cada rodada ainda pode virar o ranking. Aqui você tem chance até o último minuto.",
     },
     {
-      icon: <Trophy className="text-red-400" size={28} />,
-      title: "Vença o Campeonato",
+      icon: <Trophy className="text-marinho" size={26} />,
+      title: "Vença o campeonato",
       description:
-        "O maior pontuador após a final leva o grande prêmio. Critérios de desempate: 1º Placares Exatos • 2º Combos • 3º Resultados Corretos.",
+        "O maior pontuador no fim da temporada leva o título do bolão. Critérios de desempate: 1º Placares Exatos • 2º Combos • 3º Resultados Corretos.",
     },
   ];
 
   return (
-    <div className="bg-[#0b1220] text-white py-16 px-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Título */}
-        <div className="flex items-center justify-center mb-12">
-          <div className="h-px bg-green-500 flex-1 max-w-xs" />
-          <h2 className="mx-6 text-lg tracking-widest text-gray-300">
-            REGRAS DO JOGO
-          </h2>
-          <div className="h-px bg-green-500 flex-1 max-w-xs" />
+    <div className="bg-marinho text-creme">
+      <FaixaLosangos tone="lime" patternId="losangos-regras" />
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <div className="mb-12 flex items-end justify-between gap-6 border-b border-lima/30 pb-5">
+          <div>
+            <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.24em] text-lima">
+              Como funciona
+            </p>
+            <h2 className="mt-2 font-oswald text-4xl uppercase tracking-[0.04em] text-creme">
+              Regras do jogo
+            </h2>
+          </div>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {rules.map((rule, index) => (
-            <div
-              key={index}
-              className="bg-[#111a2e] border border-gray-700 rounded-2xl p-6 shadow-md hover:shadow-lg transition"
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {rules.map((rule) => (
+            <article
+              key={rule.title}
+              className="border border-lima/20 bg-marinhoMedio p-6"
             >
-              <div className="mb-4">{rule.icon}</div>
-              <h3 className="text-lg font-semibold mb-2">
+              <div className="mb-5 inline-flex h-11 w-11 items-center justify-center bg-lima">
+                {rule.icon}
+              </div>
+              <h3 className="font-oswald text-2xl uppercase tracking-[0.04em] text-creme">
                 {rule.title}
               </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
+              <p className="mt-3 font-source text-sm leading-6 text-creme/70">
                 {rule.description}
               </p>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Aviso */}
-        <div className="mt-10 border border-gray-700 rounded-xl p-4 text-center text-sm text-gray-400 flex items-center justify-center gap-2">
-          <span className="text-yellow-400">⚠</span>
-          Os palpites são apenas para diversão. Esta é uma competição entre
-          amigos. Jogue limpo e respeite as regras.
-        </div>
+        <p className="mt-10 border border-lima/20 px-4 py-4 text-center font-source text-sm text-creme/70">
+          Os palpites são só para diversão. Esta é uma competição entre amigos. Jogue limpo e respeite as regras.
+        </p>
       </div>
     </div>
   );

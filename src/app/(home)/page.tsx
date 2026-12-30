@@ -194,51 +194,51 @@ export default function Home() {
     <div>
       <HeroSection />
 
-      <div className="w-full px-6 py-14 md:px-14 md:py-17 flex flex-col gap-8 bg-azulEscuro min-h-screen justify-start items-center">
+      <div className="flex min-h-screen w-full flex-col items-center justify-start gap-8 bg-creme px-6 py-14 text-tinta md:px-14 md:py-16">
 
         {/* Título da Rodada */}
-        <div className="text-center -mb-4">
-          <span className="text-verdeNeon font-inter text-xs font-bold tracking-[1px] sm:tracking-[3px] uppercase bg-verdeNeon/10 border border-verdeNeon/20 px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(57,255,20,0.1)]">
+        <div className="-mb-2 text-center">
+          <span className="font-source text-[0.7rem] font-bold uppercase tracking-[0.24em] text-marinho">
             {nomeRodadaExibicao}
           </span>
         </div>
 
         {/* Seletor de Data */}
-        <div className="w-full flex items-center justify-between bg-azulCard/40 border border-verdeNeon/10 rounded-2xl p-4 md:p-5 select-none shadow-md">
+        <div className="flex w-full max-w-5xl select-none items-center justify-between bg-marinho px-4 py-4 text-creme md:px-6">
           <button 
             onClick={() => alterarDia(-1)}
-            className={`text-xl md:text-2xl font-bold p-2 transition-colors ${desabilitarAnterior ? "text-cinzaSuave/30 cursor-default" : "text-verdeNeon hover:text-verdeNeon cursor-pointer"}`}
+            className={`p-2 font-oswald text-2xl transition-colors ${desabilitarAnterior ? "cursor-default text-creme/25" : "cursor-pointer text-lima hover:text-creme"}`}
             aria-label="Dia anterior"
             disabled={desabilitarAnterior}
           >
             &lt;
           </button>
           
-          <h2 className="text-white text-base md:text-xl font-inter font-semibold tracking-wide text-center">
+          <h2 className="text-center font-oswald text-xl uppercase tracking-[0.06em] text-creme md:text-3xl">
             {formatarExtensoBR(dataSelecionada)}
           </h2>
 
           <button 
             onClick={lidarCliqueProximo}
-            className={`text-xl md:text-2xl font-bold p-2 transition-colors ${desabilitarProximo ? "text-cinzaSuave/30 cursor-default" : "text-verdeNeon hover:text-verdeNeon cursor-pointer"}`}
+            className={`p-2 font-oswald text-2xl transition-colors ${desabilitarProximo ? "cursor-default text-creme/25" : "cursor-pointer text-lima hover:text-creme"}`}
             aria-label="Próximo dia"
           >
             &gt;
           </button>
         </div>
         {avisoCronograma && (
-          <div className="w-full text-center bg-azulCard/80 border border-yellow-500/35 rounded-xl p-3 animate-fade-in">
-            <p className="text-yellow-400 font-inter text-xs md:text-sm font-medium">
-              ⚠️ {avisoCronograma}
+          <div className="w-full max-w-5xl border border-marinho/20 bg-white px-4 py-3 text-center">
+            <p className="font-source text-xs font-medium text-marinho md:text-sm">
+              {avisoCronograma}
             </p>
           </div>
         )}
         {/* Listas de Cards (Abertas, Ao Vivo, Encerradas) */}
-        <div className="w-full flex flex-col gap-6 ">
-          <div className="w-full px-0.5 gap-2 flex flex-row items-center">
-            <div className="w-2 h-2 aspect-square rounded-4xl bg-verdeNeon shadow-[0_0_8px_#39FF14]"></div>
-            <span className="text-verdeNeon text-xs font-inter tracking-[1.5px] font-bold">ABERTAS</span>
-            <div className="h-px flex-1 bg-linear-to-r from-verdeNeon/40 to-verdeNeon/0"></div>
+        <div className="flex w-full max-w-5xl flex-col gap-5">
+          <div className="flex w-full flex-row items-center gap-3">
+            <span className="h-3 w-3 bg-marinho"></span>
+            <span className="font-source text-xs font-bold uppercase tracking-[0.2em] text-marinho">Abertas</span>
+            <div className="h-px flex-1 bg-marinho/15"></div>
           </div>
 
           {partidasAbertas.map(jogo => (
@@ -254,16 +254,16 @@ export default function Home() {
             />
           ))}
           {partidasAbertas.length === 0 && (
-            <p className="text-cinzaSuave text-base px-0.5">Nenhuma partida disponível para palpites.</p>
+            <p className="px-0.5 font-source text-base text-nevoa">Nenhuma partida disponível para palpites.</p>
           )}
         </div>
 
         {/* Partidas Ao Vivo */}
-        <div className="w-full flex flex-col gap-6 ">
-          <div className="w-full px-0.5 gap-2 flex flex-row items-center">
-            <div className="w-2 h-2 aspect-square rounded-4xl bg-[#FF4455] shadow-[0_0_8px_#FF4455]"></div>
-            <span className="text-[#FF4455] text-xs font-inter tracking-[1.5px] font-bold">AO VIVO</span>
-            <div className="h-px flex-1 bg-linear-to-r from-[#FF4455]/40 to-[#FF4455]/0"></div>
+        <div className="flex w-full max-w-5xl flex-col gap-5">
+          <div className="flex w-full flex-row items-center gap-3">
+            <span className="h-3 w-3 bg-[#D7263D]"></span>
+            <span className="font-source text-xs font-bold uppercase tracking-[0.2em] text-[#D7263D]">Ao vivo</span>
+            <div className="h-px flex-1 bg-marinho/15"></div>
           </div>
 
           {partidasAoVivo.map(jogo => {
@@ -287,16 +287,16 @@ export default function Home() {
             );
           })}
           {partidasAoVivo.length === 0 && (
-            <p className="text-cinzaSuave text-base px-0.5">Nenhum jogo acontecendo agora.</p>
+            <p className="px-0.5 font-source text-base text-nevoa">Nenhum jogo acontecendo agora.</p>
           )}
         </div>
 
         {/* Partidas Encerradas */}
-        <div className="w-full flex flex-col gap-6 ">
-          <div className="w-full px-0.5 gap-2 flex flex-row items-center">
-            <div className="w-2 h-2 aspect-square rounded-4xl bg-cinzaSuave"></div>
-            <span className="text-cinzaSuave text-xs font-inter tracking-[1.5px] font-bold">ENCERRADAS</span>
-            <div className="h-px flex-1 bg-linear-to-r from-cinzaSuave/40 to-cinzaSuave/0"></div>
+        <div className="flex w-full max-w-5xl flex-col gap-5">
+          <div className="flex w-full flex-row items-center gap-3">
+            <span className="h-3 w-3 bg-marinho/35"></span>
+            <span className="font-source text-xs font-bold uppercase tracking-[0.2em] text-nevoa">Encerradas</span>
+            <div className="h-px flex-1 bg-marinho/15"></div>
           </div>
           {partidasEncerradas.map(jogo => {
             const palpite = userBets[jogo.id];
@@ -315,7 +315,7 @@ export default function Home() {
             );
           })}
           {partidasEncerradas.length === 0 && (
-            <p className="text-cinzaSuave text-base px-0.5">Nenhum jogo encerrado recentemente.</p>
+            <p className="px-0.5 font-source text-base text-nevoa">Nenhum jogo encerrado recentemente.</p>
           )}     
         </div>
 

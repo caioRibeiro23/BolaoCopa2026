@@ -1,10 +1,11 @@
 'use client'
 
 import { logoutAction } from "@/src/lib/supabase/auth-actions";
-import { ChevronDown, Menu, Star, User, LogOut, X } from "lucide-react";
+import { ChevronDown, Menu, User, LogOut, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import LogoBolazzo from "../brand/logoBolazzo";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,74 +31,65 @@ export default function NavBar({ userData }: NavBarProps) {
   const userAvatar = currentUser?.avatarUrl || "/copa.png";
   
   return (
-    <header className="sticky top-0 left-0 right-0 z-20 bg-azulMedio border-b border-gray-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 left-0 right-0 z-20 bg-marinho">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between py-3">
           
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/navbar2.png"
-              alt="Logo do site"
-              width={200}
-              height={100}
-              className="object-contain"
-              priority
-            />
+          <Link href="/" className="flex items-center" aria-label="Ir para a home">
+            <LogoBolazzo inverted compact />
           </Link>
 
-          {/* DESKTOP: Menu de Links (Visível apenas em lg:) */}
-          <div className="hidden lg:flex gap-8 items-center">
-            {links.map((link, index) => (
-              <Link href={link.href} key={index}>
-                <span className="text-base border border-transparent font-semibold hover:bg-[#39FF141A] hover:border hover:border-[#39FF1440] text-cinzaSuave hover:text-verdeNeon px-4 py-3 transition-all duration-300 rounded-lg">
+          <div className="hidden lg:flex items-center gap-1">
+            {links.map((link) => (
+              <Link href={link.href} key={link.href}>
+                <span className="px-4 py-2 font-source text-sm font-semibold uppercase tracking-[0.12em] text-creme/75 transition-colors hover:text-lima">
                   {link.label}
                 </span>
               </Link>
             ))}
           </div>
 
-          {/* MOBILE & TABLET: Botão Hambúrguer (Visível até lg:) */}
           <div className="lg:hidden flex items-center">
             <button 
               onClick={toggleNav} 
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-verdeNeon focus:outline-none transition-colors"
+              aria-label={isNavOpen ? "Fechar menu" : "Abrir menu"}
+              className="inline-flex items-center justify-center p-2 text-creme/80 transition-colors hover:text-lima focus:outline-none"
             >
               {isNavOpen ? (
-                <X className="w-9 h-9 transition-all" />
+                <X className="h-8 w-8" />
               ) : (
-                <Menu className="w-9 h-9 transition-all" />
+                <Menu className="h-8 w-8" />
               )}
             </button>
           </div>
 
-          {/* DESKTOP: Informações de Perfil (Visível apenas em lg:) */}
-          <div className="hidden lg:flex gap-8 items-center">
-            <div className="flex bg-[#FFD7001F] p-3 gap-2 rounded-full border border-[#FFD70066] outline outline-verdeNeon">
-              <Star color="#FFD700" fill="#FFD700"/>
-              <span className="text-[#FFD700] font-bold drop-shadow-[0_2px_4px_rgba(255,215,0,0.25)]">{userData?.pts ?? 0} pts</span>
+          <div className="hidden lg:flex items-center gap-5">
+            <div className="flex items-baseline gap-1.5 border border-lima/40 px-3 py-1.5">
+              <span className="font-oswald text-2xl leading-none text-lima">{userData?.pts ?? 0}</span>
+              <span className="font-source text-[0.65rem] font-bold uppercase tracking-[0.18em] text-creme/70">pts</span>
             </div>
             
             <div className="relative">
               <button 
                 onClick={() => setIsSelectOpen(!isSelectOpen)}
-                className="flex items-center gap-3 bg-[#1F2937] border border-gray-700 hover:border-gray-500 hover:cursor-pointer px-3 py-1.5 rounded-full transition-all text-white focus:outline-none"
+                className="flex items-center gap-3 border border-creme/20 px-3 py-1.5 text-creme transition-colors hover:border-lima hover:cursor-pointer focus:outline-none"
               >
-                <div className="relative w-8 h-8 shrink-0 overflow-hidden rounded-full border border-gray-600 bg-white">
+                <div className="relative h-8 w-8 shrink-0 overflow-hidden bg-creme">
                   <Image src={userAvatar} alt="Perfil" fill className="object-cover" />
                 </div>
-                <span className="font-medium text-sm">{currentUser?.name || "Jogador"}</span>
+                <span className="font-source text-sm font-medium">{currentUser?.name || "Jogador"}</span>
                 <ChevronDown size={16} className={`transition-transform ${isSelectOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isSelectOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-[#1F2937] border border-gray-700 rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
+                <div className="absolute right-0 mt-2 w-48 overflow-hidden border border-lima/25 bg-marinhoMedio">
                   <Link href="/perfil">
-                    <button className="w-full text-left px-4 py-3 text-sm text-gray-300 hover:bg-[#39FF141A] hover:text-verdeNeon transition-colors hover:cursor-pointer">
+                    <button className="w-full px-4 py-3 text-left font-source text-sm text-creme/80 transition-colors hover:bg-lima hover:text-marinho hover:cursor-pointer">
                       Meu Perfil
                     </button>
                   </Link>
                   <form action={logoutAction}>
-                    <button type="submit" className="w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-500/10 transition-colors border-t border-gray-700 hover:cursor-pointer">
+                    <button type="submit" className="w-full border-t border-creme/10 px-4 py-3 text-left font-source text-sm text-red-300 transition-colors hover:bg-red-500/10 hover:cursor-pointer">
                       Sair
                     </button>
                   </form>
@@ -107,24 +99,23 @@ export default function NavBar({ userData }: NavBarProps) {
           </div>
         </nav>
       </div>
+      <div className="h-1.5 bg-lima" />
 
-      {/* MOBILE & TABLET: Menu Hambúrguer Aberto (Visível até lg:) */}
       {isNavOpen && (
-        <div className="lg:hidden bg-azulMedio border-t border-gray-700 animate-in slide-in-from-top duration-200">
+        <div className="lg:hidden border-t border-creme/10 bg-marinho">
           <div className="flex flex-col gap-5 px-4 py-6">
             
-            {/* Bloco de Perfil Dedicado dentro do Hambúrguer */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#1F2937]/50 p-4 rounded-2xl border border-gray-700/60 mb-2">
+            <div className="flex flex-col gap-4 border border-creme/15 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-3">
-                <div className="relative w-12 h-12 shrink-0 overflow-hidden rounded-full border-2 border-gray-600 bg-white">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden bg-creme">
                   <Image src={userAvatar} alt="Perfil" fill className="object-cover" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-bold text-white text-base">{currentUser?.name || "Jogador"}</span>
+                  <span className="font-source text-base font-bold text-creme">{currentUser?.name || "Jogador"}</span>
                   <Link 
                     href="/perfil" 
                     onClick={() => setIsNavOpen(false)}
-                    className="text-xs text-verdeNeon hover:underline flex items-center gap-1 mt-0.5"
+                    className="mt-0.5 flex items-center gap-1 font-source text-xs text-lima hover:underline"
                   >
                     <User size={12} />
                     Ver Meu Perfil
@@ -132,40 +123,31 @@ export default function NavBar({ userData }: NavBarProps) {
                 </div>
               </div>
 
-              {/* Badge de pontos adaptado para o menu mobile/tablet */}
-              <div className="flex bg-[#FFD7001F] px-4 py-2 gap-2 rounded-full border border-[#FFD70066] outline outline-verdeNeon items-center self-start sm:self-auto">
-                <Star color="#FFD700" fill="#FFD700" size={16}/>
-                <span className="text-[#FFD700] text-sm font-black tracking-wide">
-                  {userData?.pts ?? 0} pts
-                </span>
+              <div className="flex items-baseline gap-1.5 self-start border border-lima/40 px-3 py-1.5 sm:self-auto">
+                <span className="font-oswald text-2xl leading-none text-lima">{userData?.pts ?? 0}</span>
+                <span className="font-source text-[0.65rem] font-bold uppercase tracking-[0.18em] text-creme/70">pts</span>
               </div>
             </div>
 
-            <hr className="border-gray-700/40 my-1" />
-
-            {/* Links de navegação normais */}
-            <div className="flex flex-col gap-2">
-              {links.map((link, index) => (
+            <div className="flex flex-col">
+              {links.map((link) => (
                 <Link
                   href={link.href}
-                  key={index}
+                  key={link.href}
                   onClick={() => setIsNavOpen(false)}
                   className="w-full"
                 >
-                  <span className="flex w-full items-center justify-center rounded-xl px-4 py-3 text-lg font-semibold text-cinzaSuave transition-all duration-300 hover:bg-[#39FF141A] hover:text-verdeNeon border border-transparent hover:border-[#39FF1440]">
+                  <span className="flex w-full items-center justify-center border-b border-creme/10 px-4 py-3 font-source text-base font-semibold uppercase tracking-[0.12em] text-creme/80 transition-colors hover:text-lima">
                     {link.label}
                   </span>
                 </Link>
               ))}
             </div>
 
-            <hr className="border-gray-700/40 my-1" />
-
-            {/* Botão de Sair Mobile/Tablet */}
             <form action={logoutAction} onSubmit={() => setIsNavOpen(false)}>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500/10 border border-red-500/20 px-4 py-3 text-lg font-semibold text-red-400 transition-all duration-300 hover:bg-red-500/20"
+                className="flex w-full items-center justify-center gap-2 border border-red-400/30 px-4 py-3 font-source text-base font-semibold text-red-300 transition-colors hover:bg-red-500/10"
               >
                 <LogOut size={18} />
                 Sair da Conta
