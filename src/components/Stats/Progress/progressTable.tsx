@@ -65,27 +65,27 @@ export default async function ProgressTable({ userId }: ProgressTableProps) {
         {
             label: "Placares Exatos",
             value: stats.exact_scores,
-            gradientFrom: "#39FF14",
-            gradientTo: "#00E0FF"
+            gradientFrom: "#071833",
+            gradientTo: "#071833"
         },
         {
             label: "Resultados Certos",
             value: stats.correct_results,
-            gradientFrom: "#FFD700",
-            gradientTo: "#FF8C00"
+            gradientFrom: "#0D2448",
+            gradientTo: "#0D2448"
         },
         {
             label: "Sem Palpites",
             value: missedBets,
-            gradientFrom: "#A3B1C6",
-            gradientTo: "#7A8CA8"
+            gradientFrom: "#5A6A80",
+            gradientTo: "#5A6A80"
         }
     ]
 
     return(
-        <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm">
-            <div className="w-full flex items-center justify-between px-6 py-4 bg-[#FFFFFF]/2 ">
-                <h2 className="text-[#E8EDF5] font-bebas-neue text-xl"> Meu Progresso</h2>
+        <div className="flex w-full flex-col border border-marinho/15 bg-white">
+            <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+                <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">Meu Progresso</h2>
             </div>
             <div className="flex flex-col gap-4 px-6 py-4 w-full">
                 {progressItems.map((item) => {
@@ -93,9 +93,9 @@ export default async function ProgressTable({ userId }: ProgressTableProps) {
 
                     return (
                         <div key={item.label} className="flex flex-col gap-2 w-full">
-                            <div className="flex items-center justify-between w-full font-inter text-xs">
-                                <p className="text-cinzaSuave">{item.label}</p>
-                                <span className="font-bold text-[#E8EDF5]">{item.value}/{totalMatches} ({percentage}%)</span>
+                            <div className="flex w-full items-center justify-between font-source text-xs">
+                                <p className="text-nevoa">{item.label}</p>
+                                <span className="font-bold text-marinho">{item.value}/{totalMatches} ({percentage}%)</span>
                             </div>
                             <ProgressBar
                                 percentage={percentage}
@@ -106,18 +106,18 @@ export default async function ProgressTable({ userId }: ProgressTableProps) {
                     )
                 })}
                     </div>
-            <div className="grid w-full grid-cols-3 gap-3 px-5 py-1 bg-[#FFFFFF]/2">
-                <div className="flex flex-col justify-center items-center p-4 gap-2 border-r border-cinzaSuave/10">
-                    <span className="font-bebas-neue text-2xl text-verdeNeon">{stats.total_points}</span>
-                    <p className="font-inter text-xs text-cinzaSuave text-center">Pontos Totais</p>
+            <div className="grid w-full grid-cols-3 gap-3 border-t border-marinho/10 bg-creme px-5 py-1">
+                <div className="flex flex-col items-center justify-center gap-2 border-r border-marinho/10 p-4">
+                    <span className="font-oswald text-2xl text-marinho">{stats.total_points}</span>
+                    <p className="text-center font-source text-xs text-nevoa">Pontos Totais</p>
                 </div>
-                <div className="flex flex-col justify-center items-center p-4 gap-2 border-r border-cinzaSuave/10">
-                    <span className="font-bebas-neue text-2xl text-[#FFD700]">{stats.exact_scores}</span>
-                    <p className="font-inter text-xs text-cinzaSuave text-center">Placares Exatos</p>
+                <div className="flex flex-col items-center justify-center gap-2 border-r border-marinho/10 p-4">
+                    <span className="font-oswald text-2xl text-marinho">{stats.exact_scores}</span>
+                    <p className="text-center font-source text-xs text-nevoa">Placares Exatos</p>
                 </div>
-                <div className="flex flex-col justify-center items-center p-4 gap-2">
-                    <span className="font-bebas-neue text-2xl text-[#E8EDF5]">{currentPosition}</span>
-                    <p className="font-inter text-xs text-cinzaSuave text-center">Posição</p>
+                <div className="flex flex-col items-center justify-center gap-2 p-4">
+                    <span className="font-oswald text-2xl text-marinho">{currentPosition}</span>
+                    <p className="text-center font-source text-xs text-nevoa">Posição</p>
                 </div>
             </div>
         </div> 

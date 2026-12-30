@@ -69,12 +69,11 @@ export default async function historyPage() {
     const totalPartidas = matches.length;
 
     return(
-        <div className="w-full min-h-screen px-8 py-16 md:px-14 md:py-17 flex flex-col gap-8 bg-azulEscuro">
-            {/*Botão Voltar Minimalista*/}
+        <div className="flex min-h-screen w-full flex-col gap-8 bg-creme px-8 py-16 text-tinta md:px-14 md:py-16">
             <div className="flex items-center">
               <Link
                 href="/perfil"
-                className="flex items-center gap-2 text-xs font-inter uppercase tracking-wider text-cinzaSuave/60 hover:text-verdeNeon transition-colors duration-200 group"
+                className="group flex items-center gap-2 font-source text-xs font-semibold uppercase tracking-[0.14em] text-nevoa transition-colors duration-200 hover:text-marinho"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -84,10 +83,10 @@ export default async function historyPage() {
             </div>
 
             <TitlePage title="Histórico Completo" />
-            <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm">
-                <div className="w-full flex items-center justify-between px-6 py-4 bg-[#FFFFFF]/2 ">
-                    <h2 className="text-[#E8EDF5] font-bebas-neue text-xl"> Histórico de Partidas</h2>
-                    <span className="font-inter text-xs text-cinzaSuave">{totalPartidas} {totalPartidas === 1 ? "partida" : "partidas"}</span>
+            <div className="flex w-full flex-col border border-marinho/15 bg-white">
+                <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+                    <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">Histórico de Partidas</h2>
+                    <span className="font-source text-xs text-nevoa">{totalPartidas} {totalPartidas === 1 ? "partida" : "partidas"}</span>
                 </div>
                 {matches.map((jogo) => {
                     const palpite = jogo.bets && jogo.bets.length > 0 ? jogo.bets[0] : null;
@@ -132,7 +131,7 @@ export default async function historyPage() {
 
                 {/* Fallback caso não tenha nenhum jogo após o dia 22 */}
                 {totalPartidas === 0 && (
-                    <div className="text-center py-6 text-cinzaSuave font-inter text-sm">
+                    <div className="py-6 text-center font-source text-sm text-nevoa">
                         Nenhum histórico de partida encontrado após o dia 22.
                     </div>
                 )}

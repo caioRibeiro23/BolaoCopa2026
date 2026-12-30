@@ -7,30 +7,24 @@ const scoreRules = [
         points: 9,
         description: "Acertou os gols dos dois times com exatidão.",
         icon: Goal,
-        color: "text-verdeNeon",
-        glow: "shadow-[0_0_14px_rgba(57,255,20,0.4)]",
     },
     {
         title: "Resultado da partida",
         points: 3,
         description: "Acertou quem vence ou se termina empatado.",
         icon: ShieldCheck,
-        color: "text-[#5ED5FF]",
-        glow: "shadow-[0_0_14px_rgba(94,213,255,0.35)]",
     },
     {
         title: "Gols de um time",
         points: 1,
-        description: "Acertou a quantidade de gols de pelo menos uma seleção.",
+        description: "Acertou a quantidade de gols de pelo menos um time.",
         icon: Medal,
-        color: "text-[#FFD86B]",
-        glow: "shadow-[0_0_14px_rgba(255,216,107,0.35)]",
     },
 ];
 
 const extraPredictions = [
     {
-        label: "Artilheiro da Copa",
+        label: "Artilheiro",
         points: 9,
     },
     {
@@ -53,28 +47,23 @@ const tiebreakers = [
 
 export default function RulesPage() {
     return (
-        <div className="min-h-screen w-full bg-azulEscuro px-8 py-16 md:px-14 md:py-17">
+        <div className="min-h-screen w-full bg-creme px-8 py-16 text-tinta md:px-14 md:py-16">
             <div className="flex flex-col gap-8">
-                <TitlePage title="Regras do Bolao" />
+                <TitlePage title="Regras do Bolão" />
 
-                <section className="relative overflow-hidden rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-7 shadow-sm md:px-8 md:py-8">
-                    <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full bg-verdeNeon/10 blur-3xl" />
-                    <div className="absolute -bottom-24 left-0 h-56 w-56 rounded-full bg-azulClaroSuave/10 blur-3xl" />
-
-                    <div className="relative flex flex-col gap-6">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <span className="inline-flex items-center rounded-full border border-verdeNeon/35 bg-verdeNeon/10 px-3 py-1 font-inter text-[11px] font-bold tracking-[1.5px] text-verdeNeon">
-                                Bolão Copa 2026
-                            </span>
-                        </div>
+                <section className="border border-marinho/15 bg-white px-6 py-7 md:px-8 md:py-8">
+                    <div className="flex flex-col gap-6">
+                        <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.22em] text-marinho">
+                            Bolão Brasileirão
+                        </p>
 
                         <div className="space-y-3">
-                            <h2 className="font-bebas-neue text-4xl tracking-[2px] text-[#E8EDF5] md:text-5xl">
+                            <h2 className="font-oswald text-4xl uppercase tracking-[0.04em] text-marinho md:text-5xl">
                                 Como funciona a pontuação
                             </h2>
-                            <p className="max-w-3xl font-inter text-sm leading-6 text-cinzaSuave md:text-base">
+                            <p className="max-w-3xl font-source text-sm leading-6 text-nevoa md:text-base">
                                 Cada partida pode render pontos por acerto de placar, resultado e gols por equipe.
-                                Além disso, existem previsões extras de longo prazo e regras especiais para as fases finais.
+                                Além disso, existem previsões extras de longo prazo e regras especiais para o fim da temporada.
                             </p>
                         </div>
                     </div>
@@ -87,21 +76,21 @@ export default function RulesPage() {
                         return (
                             <article
                                 key={rule.title}
-                                className="rounded-2xl border border-azulCinzado bg-azulMedio px-5 py-5 shadow-sm"
+                                className="border border-marinho/15 bg-white px-5 py-5"
                             >
                                 <div className="flex items-center justify-between gap-4">
-                                    <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ${rule.glow}`}>
-                                        <Icon size={20} className={rule.color} />
+                                    <div className="inline-flex h-11 w-11 items-center justify-center bg-lima">
+                                        <Icon size={20} className="text-marinho" />
                                     </div>
-                                    <span className="font-bebas-neue text-4xl tracking-[2px] text-[#E8EDF5]">
+                                    <span className="font-oswald text-4xl tracking-[0.04em] text-marinho">
                                         +{rule.points}
                                     </span>
                                 </div>
 
-                                <h3 className="mt-5 font-inter text-sm font-bold uppercase tracking-[1.5px] text-[#E8EDF5]">
+                                <h3 className="mt-5 font-source text-sm font-bold uppercase tracking-[0.14em] text-marinho">
                                     {rule.title}
                                 </h3>
-                                <p className="mt-2 font-inter text-sm leading-6 text-cinzaSuave">
+                                <p className="mt-2 font-source text-sm leading-6 text-nevoa">
                                     {rule.description}
                                 </p>
                             </article>
@@ -110,79 +99,76 @@ export default function RulesPage() {
                 </section>
 
                 <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-                    <article className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-6 shadow-sm">
+                    <article className="border border-marinho/15 bg-white px-6 py-6">
                         <div className="flex items-center gap-2">
-                            <div className="h-2 w-2 rounded-full bg-verdeNeon shadow-[0_0_8px_#39FF14]" />
-                            <p className="font-inter text-xs font-bold tracking-[1.5px] text-verdeNeon">
-                                COMBOS E REGRAS ESPECIAIS
+                            <div className="h-3 w-3 bg-marinho" />
+                            <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-marinho">
+                                Combos e regras especiais
                             </p>
                         </div>
 
                         <div className="mt-5 space-y-4">
-                            <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-4">
-                                <p className="font-inter text-xs font-semibold uppercase tracking-[1.5px] text-cinzaSuave">
+                            <div className="border border-marinho/10 bg-creme px-4 py-4">
+                                <p className="font-source text-xs font-semibold uppercase tracking-[0.16em] text-nevoa">
                                     Combo
                                 </p>
-                                <p className="mt-2 font-inter text-sm leading-6 text-[#E8EDF5]">
+                                <p className="mt-2 font-source text-sm leading-6 text-tinta">
                                     Se acertar o resultado da partida e a quantidade de gols de um dos times no mesmo jogo,
-                                    o palpite recebe <span className="font-bold text-verdeNeon">+5 pontos</span> no combo.
+                                    o palpite recebe <span className="font-bold text-marinho">+5 pontos</span> no combo.
                                 </p>
                             </div>
 
-                            <div className="rounded-xl border border-[#FFD700]/35 bg-[#FFD700]/10 px-4 py-4">
-                                <p className="font-inter text-xs font-semibold uppercase tracking-[1.5px] text-[#FFD86B]">
-                                    Grande final
+                            <div className="border border-marinho bg-marinho px-4 py-4">
+                                <p className="font-source text-xs font-semibold uppercase tracking-[0.16em] text-lima">
+                                    Reta final
                                 </p>
-                                <p className="mt-2 font-inter text-sm leading-6 text-[#FFF2C4]">
-                                    Na final, acertar o placar exato vale o dobro:
-                                    <span className="ml-1 font-bebas-neue text-2xl tracking-[1.5px] text-[#FFD700]">18 pontos</span>.
+                                <p className="mt-2 font-source text-sm leading-6 text-creme/80">
+                                    Cada rodada ainda pode virar o ranking. O bolão segue aberto até o último jogo da temporada.
                                 </p>
                             </div>
                         </div>
                     </article>
 
-                    <article className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-6 shadow-sm">
+                    <article className="border border-marinho/15 bg-white px-6 py-6">
                         <div className="flex items-center gap-2">
-                            <CalendarClock size={16} className="text-[#5ED5FF]" />
-                            <p className="font-inter text-xs font-bold tracking-[1.5px] text-[#5ED5FF]">
-                                JANELA DE PALPITES
+                            <CalendarClock size={16} className="text-marinho" />
+                            <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-marinho">
+                                Janela de palpites
                             </p>
                         </div>
 
-                        <p className="mt-4 font-inter text-sm leading-6 text-cinzaSuave">
-                            Os usuários podem apostar em todos os jogos da 
-                            <span className="mx-1 font-semibold text-[#E8EDF5]">rodada atual até o seu último dia.</span>
+                        <p className="mt-4 font-source text-sm leading-6 text-nevoa">
+                            Os usuários podem palpitar em todos os jogos da
+                            <span className="mx-1 font-semibold text-marinho">rodada atual até o seu último dia.</span>
                             Faltando 2 dias para a rodada terminar, os palpites da próxima rodada serão abertos automaticamente.
                         </p>
                     </article>
                 </section>
 
-                <section className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-6 shadow-sm">
+                <section className="border border-marinho/15 bg-white px-6 py-6">
                     <div className="flex items-center gap-2">
-                        <ListOrdered size={16} className="text-verdeNeon" />
-                        <p className="font-inter text-xs font-bold tracking-[1.5px] text-verdeNeon uppercase">
-                            Critérios de Desempate
+                        <ListOrdered size={16} className="text-marinho" />
+                        <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-marinho">
+                            Critérios de desempate
                         </p>
                     </div>
-                    <p className="mt-3 font-inter text-sm leading-6 text-cinzaSuave">
+                    <p className="mt-3 font-source text-sm leading-6 text-nevoa">
                         Caso dois ou mais participantes terminem com a mesma pontuação geral, a classificação do ranking será definida seguindo estritamente a ordem de prioridade abaixo:
                     </p>
                     
-                    <div className="mt-5 grid grid-cols-1 sm:grid-cols-1 bp-540:grid-cols-2 lg:grid-cols-5 gap-3 w-full">
+                    <div className="mt-5 grid w-full grid-cols-1 gap-3 bp-540:grid-cols-2 lg:grid-cols-5">
                         {tiebreakers.map((crit) => (
                             <div 
                                 key={crit.num}
-                                className="min-w-0 w-full rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col gap-1 transform-gpu [backface-visibility:hidden]"
+                                className="flex min-w-0 w-full flex-col gap-1 border border-marinho/10 bg-creme p-4"
                             >
-                                <div className="flex items-center justify-between">
-                                    <span className="font-bebas-neue text-2xl tracking-[1px] text-verdeNeon">
-                                        {crit.num}
-                                    </span>
-                                </div>
-                                <p className="font-inter text-xs font-bold uppercase tracking-[1px] text-[#E8EDF5] mt-1 truncate">
+                                <span className="font-oswald text-2xl tracking-[0.04em] text-marinho">
+                                    {crit.num}
+                                </span>
+                                <p className="mt-1 truncate font-source text-xs font-bold uppercase tracking-[0.12em] text-marinho">
                                     {crit.label}
                                 </p>
-                                <p className="font-inter text-[11px] leading-4 text-cinzaSuave mt-1">
+                                <p className="mt-1 font-source text-[11px] leading-4 text-nevoa">
                                     {crit.desc}
                                 </p>
                             </div>
@@ -190,38 +176,31 @@ export default function RulesPage() {
                     </div>
                 </section>
 
-                {/* Seção Pontos Extras Privados */}
-                <section className="rounded-2xl border border-azulCinzado bg-azulMedio px-4 py-5 sm:px-6 sm:py-6 shadow-sm w-full overflow-hidden">
+                <section className="w-full overflow-hidden border border-marinho/15 bg-white px-4 py-5 sm:px-6 sm:py-6">
                     <div className="flex items-center gap-2">
-                        <Lock size={16} className="text-[#FF8FB1] shrink-0" />
-                        <p className="font-inter text-xs font-bold tracking-[1.5px] text-[#FF8FB1]">
-                            PONTOS EXTRAS PRIVADOS
+                        <Lock size={16} className="shrink-0 text-marinho" />
+                        <p className="font-source text-xs font-bold uppercase tracking-[0.18em] text-marinho">
+                            Pontos extras privados
                         </p>
                     </div>
 
-                    <p className="w-full mt-4  font-inter text-sm leading-6 text-cinzaSuave">
-                        Os palpites extras são individuais: cada usuario visualiza apenas os próprios extras,
+                    <p className="mt-4 w-full font-source text-sm leading-6 text-nevoa">
+                        Os palpites extras são individuais: cada usuário visualiza apenas os próprios extras,
                         sem acesso aos dados dos demais participantes.
                     </p>
 
-                    {/* Grid de Cards Extras */}
-                    <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
+                    <div className="mt-5 grid w-full grid-cols-1 gap-3 md:grid-cols-3">
                         {extraPredictions.map((item) => (
                             <div
                                 key={item.label}
-                                /* 
-                                🎯 SOLUÇÃO DO BUG GRÁFICO:
-                                - transform-gpu: Força uma camada 3D limpa na GPU
-                                - [backface-visibility:hidden]: Impede que renderizações fantasmas se sobreponham
-                                */
-                                className="min-w-0 w-full overflow-hidden rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col justify-between gap-2 transform-gpu [backface-visibility:hidden]"
+                                className="flex min-w-0 w-full flex-col justify-between gap-2 overflow-hidden border border-marinho/10 bg-creme p-4"
                             >
-                                <p className="break-all font-inter text-[11px] font-semibold uppercase leading-4 tracking-[1.3px] text-cinzaSuave sm:text-xs">
+                                <p className="font-source text-[11px] font-semibold uppercase leading-4 tracking-[0.14em] text-nevoa sm:text-xs">
                                     {item.label}
                                 </p>
                                 <div className="mt-1 flex items-center gap-2">
-                                    <Trophy size={16} className="shrink-0 text-[#FFD700]" />
-                                    <span className="min-w-0 font-bebas-neue text-2xl tracking-[1.5px] text-[#FFD700] sm:text-3xl">
+                                    <Trophy size={16} className="shrink-0 text-marinho" />
+                                    <span className="min-w-0 font-oswald text-2xl tracking-[0.04em] text-marinho sm:text-3xl">
                                         +{item.points}
                                     </span>
                                 </div>

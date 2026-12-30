@@ -4,6 +4,6 @@ interface UserBoxProps {
 
 export default function UserBox({ shortName }: UserBoxProps) {
     return(
-        <div className="flex h-10 aspect-square justify-center items-center py-2 px-1.5 rounded-lg bg-linear-to-r from-[#F59E0B] to-[#EF4444] font-inter font-bold">{shortName}</div>
+        <div className="flex h-10 aspect-square items-center justify-center bg-marinho px-1.5 py-2 font-oswald text-sm tracking-[0.08em] text-lima">{shortName}</div>
     )
 }

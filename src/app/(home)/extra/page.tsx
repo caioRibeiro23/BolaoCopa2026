@@ -5,28 +5,22 @@ import { getExtraPrediction } from "@/src/lib/supabase/extra-predictions";
 
 const extraRules = [
     {
-        title: "Selecao campea",
+        title: "Time campeão",
         points: 10,
-        description: "Palpite sobre quem levanta a taça no fim da Copa.",
+        description: "Palpite sobre quem levanta a taça no fim do Brasileirão.",
         icon: Crown,
-        accent: "text-verdeNeon",
-        glow: "shadow-[0_0_14px_rgba(57,255,20,0.35)]",
     },
     {
-        title: "Vice-campeao",
+        title: "Vice-campeão",
         points: 5,
-        description: "A selecao que chega na final, mas termina em segundo lugar.",
+        description: "O time que termina a temporada em segundo lugar.",
         icon: Medal,
-        accent: "text-[#5ED5FF]",
-        glow: "shadow-[0_0_14px_rgba(94,213,255,0.3)]",
     },
     {
-        title: "Artilheiro da Copa",
+        title: "Artilheiro",
         points: 9,
-        description: "O jogador que mais marca gols durante todo o torneio.",
+        description: "O jogador que mais marca gols durante todo o campeonato.",
         icon: Trophy,
-        accent: "text-[#FFD86B]",
-        glow: "shadow-[0_0_14px_rgba(255,216,107,0.3)]",
     },
 ];
 
@@ -35,28 +29,23 @@ export default async function ExtraPage() {
     const prediction = await getExtraPrediction();
 
     return (
-        <div className="min-h-screen w-full bg-azulEscuro px-8 py-16 md:px-14 md:py-17">
+        <div className="min-h-screen w-full bg-creme px-8 py-16 text-tinta md:px-14 md:py-16">
             <div className="flex flex-col gap-8">
                 <TitlePage title="Pontuação Extra" />
 
-                <section className="relative overflow-hidden rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-7 shadow-sm md:px-8 md:py-8">
-                    <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full bg-verdeNeon/10 blur-3xl" />
-                    <div className="absolute -bottom-24 left-0 h-56 w-56 rounded-full bg-azulClaroSuave/10 blur-3xl" />
-
-                    <div className="relative flex flex-col gap-6">
-                        <div className="flex flex-wrap items-center gap-3">
-                            <span className="inline-flex items-center rounded-full border border-verdeNeon/35 bg-verdeNeon/10 px-3 py-1 font-inter text-[11px] font-bold tracking-[1.5px] text-verdeNeon">
-                                PONTOS EXTRAS PRIVADOS
-                            </span>
-                        </div>
+                <section className="border border-marinho/15 bg-white px-6 py-7 md:px-8 md:py-8">
+                    <div className="flex flex-col gap-6">
+                        <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.22em] text-marinho">
+                            Pontos extras privados
+                        </p>
 
                         <div className="space-y-3">
-                            <h2 className="font-bebas-neue text-4xl tracking-[2px] text-[#E8EDF5] md:text-5xl">
+                            <h2 className="font-oswald text-4xl uppercase tracking-[0.04em] text-marinho md:text-5xl">
                                 Para que servem esses palpites
                             </h2>
-                            <p className="max-w-3xl font-inter text-sm leading-6 text-cinzaSuave md:text-base">
+                            <p className="max-w-3xl font-source text-sm leading-6 text-nevoa md:text-base">
                                 Esses palpites valem pontos extras e ficam visíveis apenas para o próprio usuário.
-                                Eles ajudam a premiar previsões de longo prazo sobre a campeã, o vice e o artilheiro da Copa.
+                                Eles ajudam a premiar previsões de longo prazo sobre o campeão, o vice e o artilheiro.
                             </p>
                         </div>
 
@@ -67,21 +56,21 @@ export default async function ExtraPage() {
                                 return (
                                     <article
                                         key={rule.title}
-                                        className="rounded-xl border border-white/10 bg-white/5 px-4 py-4"
+                                        className="border border-marinho/10 bg-creme px-4 py-4"
                                     >
                                         <div className="flex items-center justify-between gap-4">
-                                            <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ${rule.glow}`}>
-                                                <Icon size={20} className={rule.accent} />
+                                            <div className="inline-flex h-11 w-11 items-center justify-center bg-lima">
+                                                <Icon size={20} className="text-marinho" />
                                             </div>
-                                            <span className="font-bebas-neue text-3xl tracking-[2px] text-[#E8EDF5]">
+                                            <span className="font-oswald text-3xl tracking-[0.04em] text-marinho">
                                                 +{rule.points}
                                             </span>
                                         </div>
 
-                                        <h3 className="mt-4 font-inter text-sm font-bold uppercase tracking-[1.5px] text-[#E8EDF5]">
+                                        <h3 className="mt-4 font-source text-sm font-bold uppercase tracking-[0.14em] text-marinho">
                                             {rule.title}
                                         </h3>
-                                        <p className="mt-2 font-inter text-sm leading-6 text-cinzaSuave">
+                                        <p className="mt-2 font-source text-sm leading-6 text-nevoa">
                                             {rule.description}
                                         </p>
                                     </article>

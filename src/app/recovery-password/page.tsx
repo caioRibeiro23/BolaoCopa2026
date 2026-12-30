@@ -1,7 +1,7 @@
 "use client"
 
+import AuthShell from "@/src/components/brand/authShell";
 import { createClient } from "@/src/lib/supabase/client";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -83,50 +83,42 @@ export default function RecoveryPasswordPage() {
     }
 
   return (
-    <div className="flex items-center justify-center bg-[url('/background/fundoLogin.png')] bg-cover bg-center h-screen font-inter gap-5 ">
-        <div className="w-11/12 md:w-7/12 bp-1024:w-6/12 lg:w-4/12 bg-azulEscuro/82 border border-[#FFFFFF]/10 rounded-2xl flex flex-col items-start px-9 py-10 gap-6">
-            <div className="flex w-full justify-center items-center gap-2">
-                <Image
-                    src="/navbar2.png"
-                    alt="Logo do site"
-                    width={100}
-                    height={100}
+    <AuthShell
+        eyebrow="Brasileirão Série A · Bolão entre amigos"
+        title="Nova senha"
+        description="Defina uma senha nova para voltar a acompanhar a rodada."
+    >
+        <div className="flex w-full flex-col items-start gap-1">
+            <h2 className="font-oswald text-2xl uppercase tracking-[0.04em] text-marinho sm:text-3xl">Redefinir senha</h2>
+            <p className="font-source text-sm text-nevoa">Insira sua nova senha abaixo.</p>
+        </div>
+        <form className="mt-4 flex w-full flex-col items-start gap-3" onSubmit={handleSubmit}>
+            <div className="flex w-full flex-col items-start gap-1">
+                <label className="font-source text-sm text-tinta" htmlFor="password">Senha</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Digite sua nova senha"
+                    required
+                    className="w-full border border-marinho/15 bg-white px-3 py-2.5 font-source text-sm text-tinta placeholder:text-nevoa/70 focus:border-marinho focus:outline-none"
                 />
             </div>
-            <div className="flex flex-col items-start gap-1 w-full">
-                <h1 className="font-bebas-neue text-lg bp-1024:text-2xl text-white">Redefinir Senha</h1>
-                <p className="text-white/45 text-xs bp-1024:text-sm">Insira sua nova senha abaixo</p>
+            <div className="flex w-full flex-col items-start gap-1">
+                <label className="font-source text-sm text-tinta" htmlFor="confirmPassword">Confirmar senha</label>
+                <input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type="password"
+                    placeholder="Confirme sua nova senha"
+                    required
+                    className="w-full border border-marinho/15 bg-white px-3 py-2.5 font-source text-sm text-tinta placeholder:text-nevoa/70 focus:border-marinho focus:outline-none"
+                />
             </div>
-            <form className="w-full flex flex-col items-start gap-3.5" onSubmit={handleSubmit}>
-                <div className="w-full flex flex-col gap-1 items-start">
-                    <h3 className="text-sm bp-1024:text-base text-white">Senha</h3>
-                    <div className="relative w-full">
-                        <input
-                            name="password"
-                            type="password"
-                            placeholder="Digite sua nova senha"
-                            required
-                            className="w-full rounded-lg bg-[#FFFFFF]/10 border border-[#FFFFFF]/20 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        />
-                    </div>
-                </div>
-                <div className="w-full flex flex-col gap-1 items-start">
-                    <h3 className="text-sm bp-1024:text-base text-white">Confirmar Senha</h3>
-                    <div className="relative w-full">
-                        <input
-                            name="confirmPassword"
-                            type="password"
-                            placeholder="Confirme sua nova senha"
-                            required
-                            className="w-full rounded-lg bg-[#FFFFFF]/10 border border-[#FFFFFF]/20 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        />
-                    </div>
-                </div>
-                <button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-colors duration-300">
-                    Redefinir Senha
-                </button>
-            </form>
-        </div>
-    </div>
+            <button type="submit" className="w-full bg-lima px-6 py-2.5 font-source text-sm font-bold uppercase tracking-[0.14em] text-marinho transition-colors hover:bg-marinho hover:text-lima">
+                Redefinir senha
+            </button>
+        </form>
+    </AuthShell>
   )
 }

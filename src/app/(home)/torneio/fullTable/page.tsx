@@ -23,13 +23,12 @@ export default async function FullTablePage({ searchParams }: FullTablePageProps
   const isGeneralChampionship = championshipId === "general";
 
   return (
-    <div className="w-full min-h-screen px-8 py-16 md:px-14 md:py-17 flex flex-col gap-8 bg-azulEscuro">
+    <div className="flex min-h-screen w-full flex-col gap-8 bg-creme px-8 py-16 text-tinta md:px-14 md:py-16">
       
-      {/* Botão Voltar Minimalista */}
       <div className="flex items-center">
         <Link
           href={`/torneio?championshipId=${championshipId || "general"}`}
-          className="flex items-center gap-2 text-xs font-inter uppercase tracking-wider text-cinzaSuave/60 hover:text-verdeNeon transition-colors duration-200 group"
+          className="group flex items-center gap-2 font-source text-xs font-semibold uppercase tracking-[0.14em] text-nevoa transition-colors duration-200 hover:text-marinho"
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />

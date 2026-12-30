@@ -14,38 +14,45 @@ export default function CardTournament({ championship }: CardTournamentProps) {
         <Link
             key={championship.championship_id}
             href={`/torneio?championshipId=${championship.championship_id}`}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-azulCinzado bg-linear-to-br from-azulMedio via-azulCinzado to-azulEscuro p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-verdeNeon/60 hover:shadow-[0_12px_40px_rgba(57,255,20,0.12)]"
+            className="group relative flex flex-col overflow-hidden border border-marinho/15 bg-white p-5 transition-colors duration-200 hover:border-marinho"
         >
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-verdeNeon/10 blur-xl transition-all duration-300 group-hover:scale-125" />
+            <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-lima transition-transform duration-200 group-hover:scale-y-100"
+            />
 
-            <div className="relative flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4">
                 <div>
-                    <p className="text-xs uppercase tracking-[1px] text-cinzaSuave">
+                    <p className="flex items-center gap-2 font-source text-xs uppercase tracking-[0.18em] text-nevoa">
+                        <span
+                            aria-hidden="true"
+                            className="inline-block h-1.5 w-1.5 rotate-45 bg-lima opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                        />
                         Torneio
                     </p>
 
-                    <h3 className="mt-1 font-bebas-neue text-2xl tracking-[1px] text-white">
+                    <h3 className="mt-1 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho">
                         {championship.championship_name}
                     </h3>
                 </div>
 
-                <span className="hidden rounded-full border border-verdeNeon/35 bg-verdeNeon/10 px-3 py-1 text-xs font-semibold text-verdeNeon md:flex">
+                <span className="hidden border border-marinho bg-transparent px-3 py-1 font-source text-xs font-semibold uppercase tracking-[0.12em] text-marinho transition-colors duration-200 group-hover:bg-marinho group-hover:text-lima md:flex">
                     Ver detalhes
                 </span>
             </div>
 
-            <div className="mt-6 hidden items-center gap-3 text-sm text-cinzaSuave md:flex">
-                <span className="rounded-md bg-white/5 px-3 py-2">
+            <div className="mt-6 hidden items-center gap-3 font-source text-sm text-nevoa md:flex">
+                <span className="bg-creme px-3 py-2 transition-colors duration-200 group-hover:bg-lima/40 group-hover:text-marinho">
                     Sua Posição: #{championship.position}
                 </span>
 
-                <span className="rounded-md bg-white/5 px-3 py-2">
+                <span className="bg-creme px-3 py-2 transition-colors duration-200 group-hover:bg-lima/40 group-hover:text-marinho">
                     {championship.championship_name === "Classificação Geral" ? 'Todos os Jogadores' : championship.total_points + ' pts'}
-                </span> 
+                </span>
             </div>
 
             <div className="mt-6 md:hidden">
-                <span className="inline-flex w-full items-center justify-center rounded-xl border border-verdeNeon/35 bg-verdeNeon/10 px-4 py-3 text-sm font-semibold text-verdeNeon">
+                <span className="inline-flex w-full items-center justify-center bg-marinho px-4 py-3 font-source text-sm font-semibold uppercase tracking-[0.12em] text-lima transition-colors duration-200 group-hover:bg-lima group-hover:text-marinho">
                     Ver detalhes
                 </span>
             </div>

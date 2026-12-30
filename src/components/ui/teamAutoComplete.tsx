@@ -45,7 +45,7 @@ export function TeamAutocomplete({
 
   return (
     <div ref={containerRef} className="flex flex-col gap-2">
-  <span className="font-inter text-sm font-semibold text-[#E8EDF5]">
+  <span className="font-source text-sm font-semibold text-marinho">
     {label}
   </span>
 
@@ -60,12 +60,12 @@ export function TeamAutocomplete({
       onFocus={() => setOpen(true)}
       placeholder={placeholder}
       autoComplete="off"
-      className="w-full rounded-[10px] border border-[#FFFFFF]/12 bg-transparent py-3 px-4 text-white placeholder-[#757575] transition-all duration-200 focus:border-verdeNeon/30 focus:outline-none focus:ring-2 focus:ring-verdeNeon/20"
+      className="w-full border border-marinho/20 bg-creme px-4 py-3 font-source text-marinho placeholder:text-nevoa focus:border-marinho focus:outline-none"
       disabled={disabled}
     />
 
     {open && filteredTeams.length > 0 && (
-      <div className="absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border border-white/10 bg-azulMedio">
+      <div className="absolute z-50 mt-2 max-h-60 w-full overflow-y-auto border border-marinho/15 bg-white">
         {filteredTeams.map((team) => (
           <button
             key={team}
@@ -74,7 +74,7 @@ export function TeamAutocomplete({
               setQuery(team);
               setOpen(false);
             }}
-            className="block w-full px-4 py-3 text-left text-white hover:bg-white/10"
+            className="block w-full px-4 py-3 text-left font-source text-marinho hover:bg-creme"
           >
             {team}
           </button>

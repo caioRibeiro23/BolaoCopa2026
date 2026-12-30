@@ -51,22 +51,19 @@ export default async function ChampionshipTable({
     const isCurrentUserVisible = paginatedPlayers.some((player) => player.user_id === userId);
 
     return (
-        <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm overflow-hidden">
-            <div className="w-full flex items-center justify-between px-6 py-4 bg-[#FFFFFF]/2">
-                <div className="text-[#FFD700] font-bebas-neue text-xl flex items-center gap-2">
-                    <span>🏆</span>
-                    <h2 className="drop-shadow-[0_0_8px_#FFD700]">
-                        A Tabela do Campeonato
-                    </h2>
-                </div>
+        <div className="flex w-full flex-col overflow-hidden border border-marinho/15 bg-white">
+            <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+                <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">
+                    A Tabela do Campeonato
+                </h2>
 
-                <span className="font-inter text-xs text-cinzaSuave">
+                <span className="font-source text-xs text-nevoa">
                     {players.length} jogadores
                 </span>
             </div>
 
             {/* Grid principal sem min-h forçado para sumir com buracos na última página */}
-            <div className="flex flex-col divide-y divide-azulCinzado/10">
+            <div className="flex flex-col divide-y divide-marinho/10">
                 {paginatedPlayers.map((player) => (
                     <ChampionshipRow
                         key={player.user_id}
@@ -83,7 +80,7 @@ export default async function ChampionshipTable({
 
             {/* Se o usuário atual não estiver nesta página, fixa embaixo de forma isolada */}
             {!isCurrentUserVisible && currentUserPlayer && (
-                <div className="border-t-2 border-dashed border-azulCinzado/40 bg-white/2">
+                <div className="border-t-2 border-dashed border-marinho/20 bg-creme">
                     <ChampionshipRow
                         userId={currentUserPlayer.user_id}
                         position={currentUserPlayer.position}
@@ -98,12 +95,12 @@ export default async function ChampionshipTable({
 
             {/* 🌟 PAGINAÇÃO ULTRA-MINIMALISTA PADRONIZADA (APENAS NÚMERO ATUAL) */}
             {totalPages > 1 && (
-                <div className="flex items-center justify-between px-6 py-2 border-t border-azulCinzado/10 text-sm font-inter text-cinzaSuave bg-transparent select-none">
+                <div className="flex select-none items-center justify-between border-t border-marinho/10 bg-transparent px-6 py-2 font-source text-sm text-nevoa">
                     {/* Seta Anterior */}
                     <Link
                         href={`/torneio?championshipId=${championshipId}&page=${currentPage - 1}`}
                         scroll={false}
-                        className={`p-1.5 rounded-lg text-cinzaSuave/60 hover:text-verdeNeon transition-colors duration-200 ${
+                        className={`p-1.5 text-nevoa transition-colors duration-200 hover:text-marinho ${
                             currentPage <= 1 ? "pointer-events-none opacity-10" : ""
                         }`}
                     >
@@ -113,15 +110,15 @@ export default async function ChampionshipTable({
                     </Link>
 
                     {/* Número Central Puro */}
-                    <span className="text-xs font-semibold tracking-widest text-cinzaSuave/40">
-                        <span className="text-white font-bold">{currentPage}</span>
+                    <span className="text-xs font-semibold tracking-widest text-nevoa">
+                        <span className="font-bold text-marinho">{currentPage}</span>
                     </span>
 
                     {/* Seta Próxima */}
                     <Link
                         href={`/torneio?championshipId=${championshipId}&page=${currentPage + 1}`}
                         scroll={false}
-                        className={`p-1.5 rounded-lg text-cinzaSuave/60 hover:text-verdeNeon transition-colors duration-200 ${
+                        className={`p-1.5 text-nevoa transition-colors duration-200 hover:text-marinho ${
                             currentPage >= totalPages ? "pointer-events-none opacity-10" : ""
                         }`}
                     >
@@ -132,10 +129,10 @@ export default async function ChampionshipTable({
                 </div>
             )}
 
-            <div className="flex justify-center items-center px-5 py-4 bg-[#FFFFFF]/2 border-t border-azulCinzado/20">
+            <div className="flex items-center justify-center border-t border-marinho/10 bg-creme px-5 py-4">
                 <Link
                     href={`/torneio/fullTable?championshipId=${championshipId}`}
-                    className="text-cinzaSuave hover:underline text-sm font-inter"
+                    className="font-source text-sm text-marinho hover:underline"
                 >
                     Mostrar tabela completa
                 </Link>

@@ -71,6 +71,29 @@ export const selecoesCopa2026 = Array.from(
   new Set(Object.values(traducaoPaises))
 ).sort((a, b) => a.localeCompare(b, "pt-BR"));
 
+export const clubesBrasileirao = [
+  "Athletico-PR",
+  "Atlético-MG",
+  "Bahia",
+  "Botafogo",
+  "Bragantino",
+  "Corinthians",
+  "Cruzeiro",
+  "Flamengo",
+  "Fluminense",
+  "Fortaleza",
+  "Grêmio",
+  "Internacional",
+  "Juventude",
+  "Mirassol",
+  "Palmeiras",
+  "Santos",
+  "São Paulo",
+  "Sport",
+  "Vasco",
+  "Vitória",
+].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
 export const t = (nome: string | undefined | null) => {
   if (!nome) return "TBD"; // "To Be Defined" para jogos sem time
   return traducaoPaises[nome] || nome;

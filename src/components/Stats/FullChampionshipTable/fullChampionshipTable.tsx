@@ -11,15 +11,14 @@ export default async function FullChampionshipTable({
   const players = await getChampionshipLeaderboard(CHAMPIONSHIP_ID);
 
   return (
-    <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm">
+    <div className="flex w-full flex-col border border-marinho/15 bg-white">
 
-      {/* HEADER */}
-      <div className="w-full flex items-center justify-between px-6 py-4 bg-white/5">
-        <h2 className="text-[#FFD700] font-bebas-neue text-xl">
-          🏆 Campeonato Completo
+      <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+        <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">
+          Campeonato Completo
         </h2>
 
-        <span className="text-xs text-cinzaSuave">
+        <span className="font-source text-xs text-nevoa">
           {players.length} jogadores
         </span>
       </div>

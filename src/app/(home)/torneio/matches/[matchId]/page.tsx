@@ -119,7 +119,7 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
             : "Resultado da Partida: aguardando início";
 
     return(
-        <div className="w-full px-8 py-12 md:px-14 md:py-14 flex flex-col gap-10 bg-azulEscuro min-h-screen">
+        <div className="flex min-h-screen w-full flex-col gap-10 bg-creme px-8 py-12 text-tinta md:px-14 md:py-14">
             <div className="flex items-start justify-start">
                 <BackButton />
             </div>
@@ -161,13 +161,13 @@ export default async function MatchPage({ params, searchParams }: MatchPageProps
             {canSeePredictions ? (
                 <>
                     <div className="flex w-full items-center justify-between">
-                        <h2 className="border-l-4 border-verdeNeon pl-4 font-bebas-neue text-2xl md:text-3xl text-white">Palpites dos Participantes</h2>
-                        <p className="text-cinzaSuave font-inter text-xs font-bold uppercase">{resultText}</p>
+                        <h2 className="border-l-4 border-marinho pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Palpites dos Participantes</h2>
+                        <p className="font-source text-xs font-bold uppercase tracking-[0.12em] text-nevoa">{resultText}</p>
                     </div>
                     <PredictionsTable predictions={participantPredictions} />
                 </>
             ) : (
-                <div className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-8 text-center font-inter text-sm text-cinzaSuave">
+                <div className="border border-marinho/15 bg-white px-6 py-8 text-center font-source text-sm text-nevoa">
                     Os palpites dos participantes ficam visíveis apenas quando a partida estiver ao vivo ou encerrada.
                 </div>
             )}

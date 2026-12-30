@@ -45,7 +45,7 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
 
     const tournamentName = isGeneralChampionship
         ? "Classificação Geral"
-        : (await getChampionshipName(championshipId)) ?? "Bolão Copa 2026";
+        : (await getChampionshipName(championshipId)) ?? "Bolão Brasileirão";
 
     const supabase = await createClient();
     const {
@@ -95,7 +95,7 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
     const leader = players[0];
 
     return (
-        <div className="w-full px-6 py-12 md:px-14 md:py-14 flex flex-col gap-10 bg-azulEscuro min-h-screen">
+        <div className="flex min-h-screen w-full flex-col gap-10 bg-creme px-6 py-12 text-tinta md:px-14 md:py-14">
             <TitlePage title="Torneio" />
 
             <HeaderTournamentSection leader={leader} tournamentName={tournamentName} />
@@ -116,28 +116,28 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
 )}
             
             {isGeneralChampionship ? (
-                <div className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-8 text-center">
-                    <h3 className="font-bebas-neue text-2xl text-white mb-3">
-                        🔒 Palpites Exclusivos da Liga Premiada
+                <div className="border border-marinho/15 bg-white px-6 py-8 text-center">
+                    <h3 className="mb-3 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho">
+                        Palpites exclusivos da Liga Premiada
                     </h3>
 
-                    <p className="font-inter text-sm text-cinzaSuave mb-4">
+                    <p className="mb-4 font-source text-sm text-nevoa">
                         Os palpites dos participantes ficam disponíveis apenas na Liga
                         Premiada. Se você já participa da Liga Premiada, basta acessar a
                         classificação da liga para acompanhar os palpites e o desempenho dos
-                        concorrentes ao longo da Copa.
+                        concorrentes ao longo do campeonato.
                     </p>
 
                     <a
                         href="/torneio?championshipId=9f949a87-0b94-48ee-ae3d-aa65bd3478da"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-lg border border-verdeNeon bg-azulEscuro/20 px-5 py-2 text-center font-inter text-sm font-semibold text-verdeNeon transition-all duration-200 hover:scale-105 hover:bg-azulEscuro/60 hover:brightness-105 md:w-auto md:text-base"
+                        className="inline-flex w-full items-center justify-center border-2 border-marinho px-5 py-2 text-center font-source text-sm font-semibold uppercase tracking-[0.12em] text-marinho transition-colors hover:bg-marinho hover:text-lima md:w-auto md:text-base"
                     >
                         Classificação da Liga Premiada
                     </a>
 
-                    <p className="font-inter text-sm text-cinzaSuave mt-8 mb-6">
+                    <p className="mb-6 mt-8 font-source text-sm text-nevoa">
                         Ainda não faz parte? As inscrições continuam abertas e você ainda pode
                         garantir sua participação para disputar as premiações.
                     </p>
@@ -146,7 +146,7 @@ export default async function TournamentPage({ searchParams }: TournamentPagePro
                         href="https://docs.google.com/forms/d/e/1FAIpQLSdaUDdA5kN_MStkDsNWx3zcxpAlAO1UJoO0Ltxv2qR7j7wkgA/viewform?usp=dialog"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-lg border border-[#FFD700]/40 bg-[#FFD700] px-5 py-2 text-center font-inter text-sm font-semibold text-[#1A1300] shadow-[0_0_10px_rgba(255,215,0,0.18)] transition-all duration-200 hover:scale-105 hover:brightness-95 md:w-auto md:text-base"
+                        className="inline-flex w-full items-center justify-center bg-marinho px-5 py-2 text-center font-source text-sm font-semibold uppercase tracking-[0.12em] text-lima transition-colors hover:bg-marinhoMedio md:w-auto md:text-base"
                     >
                         Participar da Liga Premiada
                     </a>

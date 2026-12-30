@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Star, Camera, Loader2, User } from "lucide-react";
+import { Camera, Loader2, User } from "lucide-react";
 import { createClient } from "@/src/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
@@ -95,17 +95,14 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
 
   return (
     // Removido max-w-md e adicionado w-full para o card esticar por completo horizontalmente
-    <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm overflow-hidden">
+    <div className="flex w-full flex-col overflow-hidden border border-marinho/15 bg-white">
       
-      {/* Cabeçalho */}
-      <div className="w-full flex items-center justify-between px-6 py-4 bg-[#FFFFFF]/2 border-b border-azulCinzado/40">
-        <h2 className="text-[#E8EDF5] font-bebas-neue text-xl tracking-[1px]">Editar Perfil</h2>
+      <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+        <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">Editar Perfil</h2>
         
-        <div className="flex bg-[#FFD7001F] px-3 py-1.5 gap-2 rounded-full border border-[#FFD70066] outline outline-verdeNeon items-center">
-          <Star color="#FFD700" fill="#FFD700" size={14} />
-          <span className="text-[#FFD700] text-xs font-black tracking-wide">
-            {initialData.pts} pts
-          </span>
+        <div className="flex items-baseline gap-1.5 border border-marinho/20 px-3 py-1.5">
+          <span className="font-oswald text-xl leading-none text-marinho">{initialData.pts}</span>
+          <span className="font-source text-[0.65rem] font-bold uppercase tracking-[0.16em] text-nevoa">pts</span>
         </div>
       </div>
 
@@ -114,28 +111,28 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
         
         {/* Lado Esquerdo: Foto de Perfil */}
         <div className="flex flex-col items-center md:items-start gap-2 shrink-0">
-          <div className="relative group cursor-pointer w-24 h-24 rounded-full overflow-hidden border-2 border-azulCinzado bg-white shadow-inner">
+          <div className="group relative h-24 w-24 cursor-pointer overflow-hidden border-2 border-marinho/20 bg-creme">
             <Image src={previewUrl} alt="Perfil" fill className="object-cover" unoptimized={!!avatarFile} />
-            <label className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-white text-xs gap-1 font-semibold">
-              <Camera size={16} className="text-verdeNeon" />
+            <label className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-1 bg-marinho/70 text-xs font-semibold text-creme opacity-0 transition-opacity group-hover:opacity-100">
+              <Camera size={16} className="text-lima" />
               Alterar Foto
               <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
             </label>
           </div>
-          <span className="text-[10px] text-cinzaSuave font-inter uppercase tracking-wider md:pl-2">Foto do Avatar</span>
+          <span className="font-source text-[10px] uppercase tracking-[0.14em] text-nevoa md:pl-2">Foto do Avatar</span>
         </div>
 
         {/* Centro: Nome do Jogador (Cresce dinamicamente ocupando o espaço alongado) */}
         <div className="flex flex-col gap-2 w-full md:flex-1">
-          <label className="text-xs font-bold uppercase tracking-wider text-cinzaSuave font-inter flex items-center gap-2">
-            <User size={14} className="text-verdeNeon" />
+          <label className="flex items-center gap-2 font-source text-xs font-bold uppercase tracking-[0.14em] text-nevoa">
+            <User size={14} className="text-marinho" />
             Nome do Jogador
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-azulEscuro border border-azulCinzado rounded-xl px-4 py-2.5 text-[#E8EDF5] font-medium font-inter focus:outline-none focus:border-verdeNeon transition-colors text-sm"
+            className="w-full border border-marinho/20 bg-creme px-4 py-2.5 font-source text-sm font-medium text-marinho transition-colors focus:border-marinho focus:outline-none"
             required
           />
         </div>
@@ -145,7 +142,7 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
           <button
             type="submit"
             disabled={isUpdating}
-            className="w-full md:w-44 bg-verdeNeon/10 border border-verdeNeon/40 hover:bg-verdeNeon/20 text-verdeNeon font-semibold py-2.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 hover:cursor-pointer active:scale-[0.98]"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 bg-marinho py-2.5 font-source text-sm font-semibold uppercase tracking-[0.12em] text-lima transition-colors hover:bg-marinhoMedio disabled:opacity-50 md:w-44"
           >
             {isUpdating ? (
               <>
@@ -161,8 +158,8 @@ export default function ProfileForm({ initialData }: ProfileFormProps) {
       </form>
 
       {/* Rodapé */}
-      <div className="px-6 py-3 bg-[#FFFFFF]/2 border-t border-azulCinzado/40">
-        <p className="text-[11px] text-cinzaSuave font-inter text-center md:text-left">
+      <div className="border-t border-marinho/10 bg-creme px-6 py-3">
+        <p className="text-center font-source text-[11px] text-nevoa md:text-left">
           Seu nome ficará visível no ranking geral do campeonato.
         </p>
       </div>

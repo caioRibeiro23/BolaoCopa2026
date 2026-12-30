@@ -3,12 +3,12 @@ interface TitlePageProps {
 }
 
 export default function TitlePage({ title }: TitlePageProps) {
-    const dataHoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-
     return(
-        <div className="w-full flex justify-between">
-            <h1 className="font-bebas-neue text-2xl text-white tracking-[1.5px]">{title}</h1>
-            {/* <div className="px-3 py-2 bg-azulCinzado rounded-md text-cinzaSuave text-xs">{dataHoje}</div> */}
+        <div className="flex w-full flex-col gap-2 border-b border-marinho/15 pb-4">
+            <p className="font-source text-[0.7rem] font-bold uppercase tracking-[0.24em] text-marinho/70">
+                Bolão Série A
+            </p>
+            <h1 className="font-oswald text-3xl uppercase tracking-[0.04em] text-marinho md:text-4xl">{title}</h1>
         </div>
     )
 }

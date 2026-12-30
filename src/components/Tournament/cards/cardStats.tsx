@@ -5,11 +5,11 @@ interface CardStatsProps {
 
 export default function CardStats({ titleCard, valueCard }: CardStatsProps) {
     return (
-        <div className="rounded-2xl border border-azulCinzado bg-azulMedio px-4 py-4 flex flex-col justify-center items-center md:items-start">
-            <p className="font-inter text-[11px] uppercase tracking-[1.5px] text-cinzaSuave">
+        <div className="flex flex-col items-center justify-center border border-marinho/15 bg-white px-4 py-4 md:items-start">
+            <p className="font-source text-[11px] uppercase tracking-[0.16em] text-nevoa">
                 {titleCard}
             </p>
-            <span className="mt-2 block font-bebas-neue text-3xl tracking-[2px] text-[#E8EDF5]">
+            <span className="mt-2 block font-oswald text-3xl tracking-[0.04em] text-marinho">
                 {valueCard}
             </span>
         </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { loginWithGoogle } from "@/src/lib/supabase/auth-actions"
+import AuthShell from "@/src/components/brand/authShell"
 import { LockKeyhole, MailIcon, Eye, EyeOff, Loader2 } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -22,114 +23,105 @@ export default function LoginForm({ action, registered }: LoginFormProps) {
   const [state, formAction, pending] = useActionState(action, initialState)
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center overflow-y-auto bg-[url('/background/fundoLogin.png')] bg-cover bg-center px-4 py-6 font-inter gap-5">
-      <div className="w-11/12 md:w-7/12 bp-1024:w-6/12 lg:w-4/12 bg-azulEscuro/82 border border-[#FFFFFF]/10 rounded-2xl flex flex-col items-start px-9 py-10 gap-6">
-        <div className="flex w-full justify-center items-center gap-2">
-              <Image
-                src="/navbar2.png"
-                alt="Logo do site"
-                width={200}
-                height={100}
-                className=" object-contain"
-                priority
-              />
-          </div>
-
-        <div className="flex flex-col items-start gap-1 w-full">
-          <h1 className="font-bebas-neue text-lg bp-1024:text-2xl text-white">Entrar na sua conta</h1>
-          <p className="text-white/45 text-xs bp-1024:text-sm">Bem vindo! Faça login para continuar</p>
-        </div>
-
-        {registered && (
-          <div className="w-full rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2">
-            <p className="text-emerald-100 text-xs">Conta criada com sucesso. Faça login para continuar.</p>
-          </div>
-        )}
-
-        {state.error && (
-          <div className="w-full bg-red-500/20 border border-red-500 rounded px-3 py-2">
-            <p className="text-red-200 text-xs">{state.error}</p>
-          </div>
-        )}
-
-        <form action={loginWithGoogle} className="w-full">
-          <button type="submit" className="w-full border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-300 rounded-[10px] py-2 bp-1024:py-4 px-6 flex items-center justify-center gap-3 cursor-pointer">
-            <Image
-              src="google-logo.svg"
-              alt="Google"
-              className="w-5 h-5"
-              width={20}
-              height={20}
-            />
-            <span className="font-medium text-white">
-              Entrar com Google
-            </span>
-          </button>
-        </form>
-
-        <div className="w-full flex items-center gap-3">
-          <div className="flex-1 h-px bg-white/10" />
-          <span className="text-xs text-white/40">ou</span>
-          <div className="flex-1 h-px bg-white/10" />
-        </div>
-
-        <form action={formAction} className="w-full flex flex-col items-start gap-3.5">
-          <div className="w-full flex flex-col gap-1 items-start">
-            <h3 className="text-sm bp-1024:text-base text-white">E-mail</h3>
-            <div className="relative w-full">
-              <MailIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#757575]" />
-              <input
-                name="email"
-                type="email"
-                placeholder="seuemail@exemplo.com"
-                required
-                className="w-full rounded-[10px] py-2 bp-1024:py-4 pl-12 pr-3 bg-transparent border border-[#FFFFFF]/12 text-white placeholder-[#757575] focus:outline-none focus:ring-2 focus:ring-[#FFFFFF]/20 focus:border-[#FFFFFF]/20"
-              />
-            </div>
-          </div>
-
-          <div className="w-full flex flex-col gap-1 items-start">
-            <div className="w-full flex justify-between items-center">
-              <h3 className="text-sm bp-1024:text-base text-white">Senha</h3>
-              <Link href="/recovery-acess" className="text-xs bp-1024:text-xs text-verdeNeon font-medium cursor-pointer hover:underline">
-                Esqueci minha senha
-              </Link>
-            </div>
-            <div className="relative w-full">
-              <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#757575]" />
-              <input
-                name="password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Digite sua senha"
-                required
-                className="w-full rounded-[10px] py-2 bp-1024:py-4 pl-12 pr-12 bg-transparent border border-[#FFFFFF]/12 text-white placeholder-[#757575] focus:outline-none focus:ring-2 focus:ring-[#FFFFFF]/20 focus:border-[#FFFFFF]/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="pointer-events-auto cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-[#757575] hover:text-white transition-colors duration-200"
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={pending}
-            className="w-full bg-linear-to-r from-verdeNeon to-[#22C55E] text-black font-bold py-2 bp-1024:py-4 px-6 rounded-[10px] cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-verdeNeon/10 hover:scale-101 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-          >
-            {pending && <Loader2 size={20} className="animate-spin" />}
-            {pending ? "Entrando..." : "Entrar no bolão"}
-          </button>
-        </form>
-
-        
-
-        <p className="w-full text-xs bp-1024:text-sm text-white/40 text-center">
-          Ainda não tem uma conta? <Link href="/register" className="text-verdeNeon font-medium hover:underline">Cadastre-se grátis!</Link>
-        </p>
+    <AuthShell
+      eyebrow="Brasileirão Série A · Bolão entre amigos"
+      title="Entre na rodada"
+      description="Acesse sua conta para registrar os placares, acompanhar os jogos e disputar o ranking."
+    >
+      <div className="flex flex-col items-start gap-1">
+        <h2 className="font-oswald text-2xl uppercase tracking-[0.04em] text-marinho sm:text-3xl">Entrar</h2>
+        <p className="font-source text-sm text-nevoa">Bem-vindo de volta. Faça login para continuar.</p>
       </div>
-    </div>
+
+      {registered && (
+        <div className="mt-5 w-full border border-marinho/15 bg-lima/25 px-3 py-2">
+          <p className="font-source text-xs text-marinho">Conta criada com sucesso. Faça login para continuar.</p>
+        </div>
+      )}
+
+      {state.error && (
+        <div className="mt-5 w-full border border-red-300 bg-red-50 px-3 py-2">
+          <p className="font-source text-xs text-red-700">{state.error}</p>
+        </div>
+      )}
+
+      <form action={loginWithGoogle} className="mt-4 w-full">
+        <button type="submit" className="flex w-full cursor-pointer items-center justify-center gap-3 border border-marinho/20 bg-white px-6 py-2.5 transition-colors hover:border-marinho">
+          <Image
+            src="google-logo.svg"
+            alt="Google"
+            className="h-5 w-5"
+            width={20}
+            height={20}
+          />
+          <span className="font-source font-medium text-marinho">
+            Entrar com Google
+          </span>
+        </button>
+      </form>
+
+      <div className="mt-3 flex w-full items-center gap-3">
+        <div className="h-px flex-1 bg-marinho/10" />
+        <span className="font-source text-xs uppercase tracking-[0.16em] text-nevoa">ou</span>
+        <div className="h-px flex-1 bg-marinho/10" />
+      </div>
+
+      <form action={formAction} className="mt-3 flex w-full flex-col items-start gap-3">
+        <div className="flex w-full flex-col items-start gap-1">
+          <label className="font-source text-sm text-tinta" htmlFor="email">E-mail</label>
+          <div className="relative w-full">
+            <MailIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-nevoa" />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="seuemail@exemplo.com"
+              required
+              className="w-full border border-marinho/15 bg-white py-2.5 pl-12 pr-3 font-source text-tinta placeholder:text-nevoa/70 focus:border-marinho focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="flex w-full flex-col items-start gap-1">
+          <div className="flex w-full items-center justify-between">
+            <label className="font-source text-sm text-tinta" htmlFor="password">Senha</label>
+            <Link href="/recovery-acess" className="font-source text-xs font-semibold text-marinho hover:underline">
+              Esqueci minha senha
+            </Link>
+          </div>
+          <div className="relative w-full">
+            <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-nevoa" />
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Digite sua senha"
+              required
+              className="w-full border border-marinho/15 bg-white py-2.5 pl-12 pr-12 font-source text-tinta placeholder:text-nevoa/70 focus:border-marinho focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-nevoa transition-colors hover:text-marinho"
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={pending}
+          className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 bg-lima px-6 py-2.5 font-source text-sm font-bold uppercase tracking-[0.14em] text-marinho transition-colors hover:bg-marinho hover:text-lima disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {pending && <Loader2 size={20} className="animate-spin" />}
+          {pending ? "Entrando..." : "Entrar no bolão"}
+        </button>
+      </form>
+
+      <p className="mt-4 w-full text-center font-source text-sm text-nevoa">
+        Ainda não tem uma conta? <Link href="/register" className="font-semibold text-marinho hover:underline">Cadastre-se</Link>
+      </p>
+    </AuthShell>
   )
 }

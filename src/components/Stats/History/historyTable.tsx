@@ -57,10 +57,10 @@ export default async function historyTable({ userId }: HistoryTableProps) {
     const totalPartidas = matches.length;
 
     return(
-        <div className="flex flex-col bg-azulMedio rounded-2xl border border-azulCinzado w-full shadow-sm">
-            <div className="w-full flex items-center justify-between px-6 py-4 bg-[#FFFFFF]/2 ">
-                <h2 className="text-[#E8EDF5] font-bebas-neue text-xl"> Histórico de Partidas</h2>
-                <span className="font-inter text-xs text-cinzaSuave">{totalPartidas} {totalPartidas === 1 ? "partida" : "partidas"}</span>
+        <div className="flex w-full flex-col border border-marinho/15 bg-white">
+            <div className="flex w-full items-center justify-between border-b border-marinho/10 bg-creme px-6 py-4">
+                <h2 className="font-oswald text-xl uppercase tracking-[0.04em] text-marinho">Histórico de Partidas</h2>
+                <span className="font-source text-xs text-nevoa">{totalPartidas} {totalPartidas === 1 ? "partida" : "partidas"}</span>
             </div>
             {matches.map((jogo) => {
                 const palpite = jogo.bets && jogo.bets.length > 0 ? jogo.bets[0] : null;
@@ -105,12 +105,12 @@ export default async function historyTable({ userId }: HistoryTableProps) {
 
             {/* Fallback caso não tenha nenhum jogo após o dia 22 */}
             {totalPartidas === 0 && (
-                <div className="text-center py-6 text-cinzaSuave font-inter text-sm">
+                <div className="py-6 text-center font-source text-sm text-nevoa">
                     Nenhum histórico de partida encontrado após o dia 22.
                 </div>
             )}
-            <div className="flex justify-center items-center px-5 py-4 bg-[#FFFFFF]/2">
-                <Link href={`/perfil/historico?userId=${userId}`} className="text-cinzaSuave hover:underline text-sm font-inter">
+            <div className="flex items-center justify-center border-t border-marinho/10 bg-creme px-5 py-4">
+                <Link href={`/perfil/historico?userId=${userId}`} className="font-source text-sm text-marinho hover:underline">
                     Ver todos os palpites e resultados
                 </Link>
             </div>

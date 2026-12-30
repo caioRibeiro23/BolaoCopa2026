@@ -97,8 +97,8 @@ export default function MatchesSection({ matches, initialPage, currentPhase, cha
     return(
         <section className="flex flex-col w-full gap-6">
             <div className="flex w-full items-center justify-between">
-                <h2 className="border-l-4 border-verdeNeon pl-4 font-bebas-neue text-2xl md:text-3xl text-white">Partidas</h2>
-                <p className="text-cinzaSuave font-inter text-xs font-bold w-24 md:w-fit md:uppercase">Clique numa partida para ver os palpites</p>
+                <h2 className="border-l-4 border-marinho pl-4 font-oswald text-2xl uppercase tracking-[0.04em] text-marinho md:text-3xl">Partidas</h2>
+                <p className="w-24 font-source text-xs font-bold uppercase tracking-[0.12em] text-nevoa md:w-fit">Clique numa partida para ver os palpites</p>
             </div>
             <div className="flex flex-col gap-6">
                 <div className="flex w-full flex-wrap items-center gap-3">
@@ -111,7 +111,7 @@ export default function MatchesSection({ matches, initialPage, currentPhase, cha
                         />
                     ))}
                 </div>
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-azulCinzado bg-azulMedio px-5 py-4 font-inter text-xs text-cinzaSuave">
+                <div className="flex items-center justify-between gap-3 border border-marinho/15 bg-white px-5 py-4 font-source text-xs text-nevoa">
                     <span>
                         Mostrando {visibleMatches.length} de {totalMatches} partidas
                     </span>
@@ -136,7 +136,7 @@ export default function MatchesSection({ matches, initialPage, currentPhase, cha
                     ))}
 
                     {visibleMatches.length === 0 && (
-                        <div className="rounded-2xl border border-azulCinzado bg-azulMedio px-6 py-8 text-center font-inter text-sm text-cinzaSuave md:col-span-2 lg:col-span-3">
+                        <div className="border border-marinho/15 bg-white px-6 py-8 text-center font-source text-sm text-nevoa md:col-span-2 lg:col-span-3">
                             Nenhuma partida encontrada para este filtro.
                         </div>
                     )}

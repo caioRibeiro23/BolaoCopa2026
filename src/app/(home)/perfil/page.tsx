@@ -14,7 +14,7 @@ export default async function StatsPage() {
         redirect("/login");
     }
     return(
-        <div className="w-full px-8 py-16 md:px-14 md:py-17 flex flex-col gap-8 bg-azulEscuro">
+        <div className="flex w-full flex-col gap-8 bg-creme px-8 py-16 text-tinta md:px-14 md:py-16">
             <TitlePage title="Minhas Estatísticas"/>
             {/* <GeneralTable userId={user.id}/>
             <ChampionshipTable userId={user.id}/> */}
